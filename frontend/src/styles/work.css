@@ -189,6 +189,16 @@
     color: #796a59;
 }
 
+.work-search--disabled {
+    opacity: 0.55;
+    background: rgba(242, 228, 202, 0.35);
+    cursor: not-allowed;
+}
+
+.work-search input:disabled {
+    cursor: not-allowed;
+}
+
 /* ====================================
    STATUS MESSAGES
 ==================================== */

@@ -151,7 +151,7 @@ export default function Toolkit({ onViewAllTechnologies }: ToolkitProps) {
                     {!techLoading &&
                         !techError &&
                         technologies.length === 0 && (
-                            <p className="toolkit-message">No featured technologies yet.</p>)}
+                            <p className="toolkit-message">Check back soon as I update my toolkit.</p>)}
 
                     <div className="toolkit-carousel">
                         <div className="toolkit-katana" aria-hidden="true" />
@@ -172,23 +172,10 @@ export default function Toolkit({ onViewAllTechnologies }: ToolkitProps) {
                             ))}
                         </div>
 
-                        <button
-                            type="button"
-                            className="toolkit-arrow toolkit-arrow--left"
-                            onClick={() => scrollTechnologies(-1)}
-                            disabled={!canScrollLeft}
-                            aria-label="Previous technologies">
-                            ‹
-                        </button>
-
-                        <button
-                            type="button"
-                            className="toolkit-arrow toolkit-arrow--right"
-                            onClick={() => scrollTechnologies(1)}
-                            disabled={!canScrollRight}
-                            aria-label="Next technologies">
-                            ›
-                        </button>
+                        {technologies.length > 0 && (<>
+                            <button type="button" className="toolkit-arrow toolkit-arrow--left" onClick={() => scrollTechnologies(-1)} disabled={!canScrollLeft} aria-label="Previous technologies">‹</button>
+                            <button type="button" className="toolkit-arrow toolkit-arrow--right" onClick={() => scrollTechnologies(1)} disabled={!canScrollRight} aria-label="Next technologies">›</button>
+                        </>)}
                     </div>
 
                     <div className="toolkit-actions">

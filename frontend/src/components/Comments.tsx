@@ -225,7 +225,7 @@ export default function Comments() {
 
                         <LuImagePlus />
 
-                        Upload Image
+                        Attach image (optional)
                     </button>)}
 
                 {image && (

@@ -10,7 +10,7 @@ export default function Hero({ profile }: HeroProps) {
         profile?.fullName?.trim() || "Vibhav Patel";
 
     const headline =
-        profile?.headline?.trim() || "Frontend Developer";
+        profile?.headline?.trim() || "Web Developer";
 
     const tagline =
         profile?.tagline?.trim() ||
@@ -40,7 +40,7 @@ export default function Hero({ profile }: HeroProps) {
                 <p>{tagline}</p>
 
                 <div className="hero-actions">
-                    <a href="#work" className="hero-button hero-button--primary">↗ Explore Work</a>
+                    <a href="#work" className="hero-button hero-button--primary">↗ View Work</a>
 
                     <a href="#contact" className="hero-button hero-button--secondary">✉ Contact</a>
                 </div>

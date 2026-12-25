@@ -354,8 +354,8 @@ export default function DojoChallenge() {
                                 <LuZap />
 
                                 <span>
-                                    Each round lasts four
-                                    seconds. Be quick!
+                                    You have 30 seconds total, and
+                                    each wave lasts 4 seconds. Be quick!
                                 </span>
                             </li>
 

@@ -16,7 +16,7 @@ export default function About({ profile }: AboutProps) {
 
     const bio =
         profile?.bio?.trim() ||
-        "I am a passionate Computer Science undergraduate with a strong foundation in software engineering and a drive for innovation. My expertise spans full-stack development, building scalable community systems, and creating seamless user experiences with modern web technologies.";
+        "I am a Computer Science undergraduate and web developer focused on building responsive, performant, and scalable web applications. My work spans frontend development, backend engineering, database integration, and real-world digital solutions.";
 
     const resumeUrl = profile?.resumeUrl?.trim();
 

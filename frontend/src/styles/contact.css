@@ -44,6 +44,12 @@
     margin-bottom: 25px;
 }
 
+@media (min-width: 1025px) {
+    .contact-heading {
+        padding-top: 30px;
+    }
+}
+
 .contact-heading h2,
 .comments-heading h2 {
     font-family: var(--font-heading, Georgia, serif);
@@ -289,16 +295,24 @@
 }
 
 .comments-upload {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 15px;
-    border: 1px solid #a18b70;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 9px;
+    padding: 10px 18px;
+    border: 1.5px dashed #8d7960;
     border-radius: 7px;
     color: #17130f;
-    background: transparent;
+    background: rgba(242, 228, 202, 0.45);
     font: inherit;
     font-size: 14px;
+    font-weight: 600;
+}
+
+.comments-upload svg {
+    color: #bb2d1b;
+    flex-shrink: 0;
 }
 
 .comments-upload:disabled {

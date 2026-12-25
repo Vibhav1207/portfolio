@@ -99,8 +99,11 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
                 ? filteredCertificates.length === 0
                 : technologies.length === 0;
 
+    const isSearchDisabled =
+        !loading && !error && !search.trim() && activeTab === "projects" && projects.length === 0;
+
     const searchPlaceholder =
-        activeTab === "projects" ? "Search projects by title, tech, description..." : activeTab === "certificates"
+        activeTab === "projects" ? "Search projects..." : activeTab === "certificates"
                 ? "Search certificates..."
                 : "Search technologies...";
 
@@ -143,14 +146,14 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
                             </button>
                         </div>
 
-                        <div className="work-search">
+                        <div className={`work-search${isSearchDisabled ? " work-search--disabled" : ""}`}>
                             <LuSearch aria-hidden="true" />
-
                             <input
                                 type="search"
                                 value={search}
                                 placeholder={searchPlaceholder}
                                 aria-label={`Search ${activeTab}`}
+                                disabled={isSearchDisabled}
                                 onChange={(event) => onSearchChange(event.target.value)} />
                         </div>
                     </div>

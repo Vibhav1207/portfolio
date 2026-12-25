@@ -111,7 +111,7 @@ export default function Contact() {
 
                                     <input
                                         type="text"
-                                        placeholder="Your Name"
+                                        placeholder="Name"
                                         aria-label="Your Name"
                                         autoComplete="name"
                                         value={name}
