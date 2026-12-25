@@ -1,68 +1,3 @@
-/* ==================== CRIMSON RONIN LOADER ==================== */
-
-.ronin-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: grid;
-    place-items: center;
-    background-color: #040404;
-    overflow: hidden;
-}
-
-.ronin-loader-video {
-    width: min(92vmin, 624px);
-    height: min(92vmin, 624px);
-    object-fit: contain;
-    display: block;
-    pointer-events: none;
-    user-select: none;
-    -webkit-mask-image: radial-gradient(circle at center, #000 58%, transparent 100%);
-    mask-image: radial-gradient(circle at center, #000 58%, transparent 100%);
-    transition: transform 0.7s ease-out, opacity 0.65s ease-out;
-}
-
-.ronin-loader.is-revealing {
-    animation: fireRingReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    pointer-events: none;
-}
-
-.ronin-loader.is-revealing .ronin-loader-video {
-    transform: scale(1.22);
-    opacity: 0;
-}
-
-@keyframes fireRingReveal {
-    0% {
-        clip-path: inset(0);
-        opacity: 1;
-    }
-    100% {
-        clip-path: polygon(0 0, 0 0, 0 0, 0 0);
-        opacity: 0;
-    }
-}
-
-.hero-under-loader {
-    transform: scale(1.03);
-    filter: brightness(0.92);
-}
-
-.hero-radial-reveal {
-    animation: heroFireReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes heroFireReveal {
-    0% {
-        clip-path: circle(0% at 50% 50%);
-        transform: scale(1.04);
-    }
-    100% {
-        clip-path: circle(150% at 50% 50%);
-        transform: scale(1);
-    }
-}
-
 /* ==================== ADMIN / INLINE LOADER ==================== */
 
 .page-loader {
@@ -137,12 +72,8 @@
 /* ==================== REDUCED MOTION ==================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .ronin-loader,
-    .ronin-loader-video,
-    .hero-radial-reveal,
     .loader-brush,
     .route-reveal {
         animation: none;
-        transition: none;
     }
 }
