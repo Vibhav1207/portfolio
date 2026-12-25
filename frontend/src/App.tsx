@@ -5,7 +5,7 @@ import ProjectDetails from "./pages/ProjectDetails";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
 import { adminNavigation } from "./pages/admin/admin-navigation";
-import PageLoader from "./components/PageLoader";
+import CrimsonRoninLoader from "./components/CrimsonRoninLoader";
 import FallingLeaves from "./components/FallingLeaves";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ErrorPage from "./components/ErrorPage";
@@ -29,51 +29,45 @@ function AppRoutes() {
       location.pathname !== "/admin/login" ? "/admin" : location.pathname;
 
   const [initialLoading, setInitialLoading] = useState(
-    () => location.pathname === "/");
+    () => !isAdminArea && location.pathname === "/" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [heroReady, setHeroReady] = useState(false);
+  const [revealing, setRevealing] = useState(false);
 
   useEffect(() => {
     if (!initialLoading) return;
 
     let active = true;
-
-    function finishLoading() {
-      if (active) {
-        setInitialLoading(false);
-      }
-    }
+    const markReady = () => { if (active) setHeroReady(true); };
 
     const image = new Image();
-
-    image.onload = finishLoading;
-    image.onerror = finishLoading;
+    image.onload = markReady;
+    image.onerror = markReady;
     image.src = heroBackground;
+    if (image.complete) markReady();
 
-    if (image.complete) {
-      finishLoading();
-    }
-
-    const timeout = window.setTimeout(
-      finishLoading,
-      4000);
-
+    const timeout = window.setTimeout(markReady, 4000);
     return () => {
       active = false;
-
       image.onload = null;
       image.onerror = null;
-
       window.clearTimeout(timeout);
     };
   }, [initialLoading]);
 
   return (
     <>
-
-      {initialLoading && (<PageLoader label="Loading portfolio" fullScreen />)}
+      {initialLoading && (
+        <CrimsonRoninLoader
+          heroReady={heroReady}
+          onRevealStart={() => setRevealing(true)}
+          onComplete={() => { setRevealing(false); setInitialLoading(false); }} />)}
 
       {!isAdminArea && <FallingLeaves />}
 
-      <div key={routeKey} className={initialLoading || isAdminArea ? "" : "route-reveal"} inert={initialLoading}>
+      <div
+        key={routeKey}
+        className={revealing ? "hero-radial-reveal" : initialLoading ? "hero-under-loader" : isAdminArea ? "" : "route-reveal"}
+        inert={initialLoading}>
 
         <Routes location={location}>
           <Route
