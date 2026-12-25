@@ -16,7 +16,7 @@ import "../styles/responsive-art.css";
 
 export default function HomePage() {
     const [activeTab, setActiveTab] =
-        useState<WorkTab>("projects");
+        useState<WorkTab>("experience");
 
     const [search, setSearch] = useState("");
 

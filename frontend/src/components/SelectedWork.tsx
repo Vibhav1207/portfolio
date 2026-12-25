@@ -6,6 +6,7 @@ import { getProjects, getCertificates, getTechnologies } from "../services/portf
 import ProjectCard from "./ProjectCard";
 import CertificateCard from "./CertificateCard";
 import TechnologyCard from "./TechnologyCard";
+import Experience from "./Experience";
 import "../styles/work.css";
 
 interface SelectedWorkProps {
@@ -27,6 +28,12 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
         activeTab === "certificates" ? "" : search.trim();
 
     useEffect(() => {
+        if (activeTab === "experience") {
+            setLoading(false);
+            setError("");
+            return;
+        }
+
         let active = true;
 
         setLoading(true);
@@ -100,12 +107,13 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
                 : technologies.length === 0;
 
     const isSearchDisabled =
-        !loading && !error && !search.trim() && activeTab === "projects" && projects.length === 0;
+        activeTab === "projects" && !loading && !error && !search.trim() && projects.length === 0;
 
     const searchPlaceholder =
-        activeTab === "projects" ? "Search projects..." : activeTab === "certificates"
-                ? "Search certificates..."
-                : "Search technologies...";
+        activeTab === "experience" ? "Search experience..."
+            : activeTab === "projects" ? "Search projects..."
+                : activeTab === "certificates" ? "Search certificates..."
+                    : "Search technologies...";
 
     return (
         <section className="selected-work" id="work">
@@ -121,6 +129,14 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
 
                     <div className="work-controls">
                         <div className="work-tabs">
+                            <button
+                                type="button"
+                                className={`work-tab ${activeTab === "experience" ? "active" : ""}`}
+                                aria-pressed={activeTab === "experience"}
+                                onClick={() => onTabChange("experience")}>
+                                Experience
+                            </button>
+
                             <button
                                 type="button"
                                 className={`work-tab ${activeTab === "projects" ? "active" : ""}`}
@@ -159,12 +175,14 @@ export default function SelectedWork({ activeTab, search, onTabChange, onSearchC
                     </div>
                 </div>
 
-                {loading && (<p className="work-message" role="status">Loading portfolio...</p>)}
+                {activeTab === "experience" && (<Experience search={search} />)}
 
-                {!loading && error && (
+                {activeTab !== "experience" && loading && (<p className="work-message" role="status">Loading portfolio...</p>)}
+
+                {activeTab !== "experience" && !loading && error && (
                     <p className="work-message work-error" role="alert">{error}</p>)}
 
-                {!loading && !error && isEmpty && (
+                {activeTab !== "experience" && !loading && !error && isEmpty && (
                     <p className="work-message">{search.trim() ? "No matching results found." : `No ${activeTab} available yet.`}</p>)}
 
                 {!loading && !error && activeTab === "projects" && (

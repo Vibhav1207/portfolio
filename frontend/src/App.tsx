@@ -9,7 +9,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ErrorPage from "./components/ErrorPage";
 import "./styles/animations.css";
 
-export type WorkTab = "projects" | "certificates" | "technologies";
+export type WorkTab = "experience" | "projects" | "certificates" | "technologies";
 
 function AppRoutes() {
   const location = useLocation();

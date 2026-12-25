@@ -1,0 +1,315 @@
+/* ==================== EXPERIENCE SECTION ==================== */
+
+.experience {
+    position: relative;
+    padding: 64px 6% 78px;
+    background: #f2e4ca url("../assets/work-background.webp") center / cover no-repeat;
+    color: #382015;
+    overflow: hidden;
+}
+
+.experience-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.experience-header {
+    margin-bottom: 42px;
+}
+
+.experience-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #654738;
+}
+
+.experience-label::after {
+    content: "";
+    width: 65px;
+    height: 2px;
+    background: #a63916;
+}
+
+.experience-header h2 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(40px, 5vw, 76px);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 10px;
+    color: #382015;
+}
+
+.experience-header h2 span {
+    color: #a63916;
+}
+
+.experience-message {
+    padding: 20px 0;
+    font-size: 15px;
+    color: #654738;
+}
+
+/* ==================== TIMELINE ==================== */
+
+.experience-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 38px;
+}
+
+.experience-timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: linear-gradient(to bottom, #b88a49, #c66b32 60%, #b88a49);
+    opacity: 0.7;
+}
+
+.experience-item {
+    position: relative;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.experience-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.experience-marker {
+    position: absolute;
+    left: -38px;
+    top: 30px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #a63916;
+    border: 4px solid #fff2dc;
+    box-shadow: 0 0 0 1.5px #b88a49;
+    z-index: 2;
+}
+
+/* ==================== CARD DESIGN ==================== */
+
+.experience-card {
+    position: relative;
+    isolation: isolate;
+    padding: 26px 32px;
+    background: linear-gradient(135deg, #fff2dc 0%, #f5deb3 100%);
+    border: 1px solid #b88a49;
+    border-radius: 6px;
+    box-shadow: 0 10px 26px rgba(56, 32, 21, 0.11);
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-3px);
+    border-color: #a63916;
+    box-shadow: 0 14px 30px rgba(56, 32, 21, 0.16);
+}
+
+/* Japanese-inspired bronze corner brackets */
+.experience-card::before,
+.experience-card::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: #b88a49;
+    border-style: solid;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.experience-card::before {
+    top: 8px;
+    left: 8px;
+    border-width: 2px 0 0 2px;
+}
+
+.experience-card::after {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 2px 2px 0;
+}
+
+.experience-leaf {
+    position: absolute;
+    right: 22px;
+    bottom: -14px;
+    width: 118px;
+    height: 118px;
+    object-fit: contain;
+    opacity: 0.16;
+    transform: rotate(-18deg);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.experience-card-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.experience-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.experience-role {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #382015;
+}
+
+.experience-org {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #a63916;
+}
+
+.experience-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #654738;
+}
+
+.experience-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.experience-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border: 1px solid #b88a49;
+    border-radius: 999px;
+    background: rgba(184, 138, 73, 0.14);
+    color: #382015;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.experience-description {
+    margin-top: 14px;
+    max-width: 78ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: #382015;
+}
+
+.experience-proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #a63916;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(166, 57, 22, 0.35);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.experience-proof:hover {
+    color: #382015;
+    border-color: #382015;
+}
+
+.experience-proof:focus-visible {
+    outline: 2px solid #a63916;
+    outline-offset: 4px;
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 680px) {
+    .experience {
+        padding: 48px 5% 60px;
+    }
+
+    .experience-timeline {
+        padding-left: 28px;
+        gap: 18px;
+    }
+
+    .experience-timeline::before {
+        left: 8px;
+    }
+
+    .experience-marker {
+        left: -28px;
+        top: 24px;
+        width: 18px;
+        height: 18px;
+        border-width: 3px;
+    }
+
+    .experience-card {
+        padding: 20px 18px;
+    }
+
+    .experience-leaf {
+        width: 82px;
+        height: 82px;
+        right: 8px;
+        opacity: 0.12;
+    }
+
+    .experience-org {
+        font-size: 15px;
+    }
+
+    .experience-description {
+        font-size: 14px;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-item,
+    .experience-card,
+    .experience-proof {
+        transition: none;
+    }
+
+    .experience-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .experience-card:hover {
+        transform: none;
+    }
+}

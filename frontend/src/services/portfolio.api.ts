@@ -3,6 +3,7 @@ import type {
   CommentItem,
   ContactMessage,
   CreateContactInput,
+  Experience,
   HealthResponse,
   ListProjectsParams,
   ListTechnologiesParams,
@@ -46,6 +47,10 @@ export function getTechnologies(params: ListTechnologiesParams = {}): Promise<{ 
     featured: params.featured,
   });
   return apiRequest(`/technologies${qs}`);
+}
+
+export function getExperiences(): Promise<{ experiences: Experience[] }> {
+  return apiRequest('/experiences');
 }
 
 export function getCertificates(): Promise<{ certificates: Certificate[] }> {

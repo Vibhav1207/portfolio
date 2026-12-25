@@ -845,3 +845,113 @@ export async function deleteContactMessage(req, res, next) {
     return next(error);
   }
 }
+
+// ---------- Experiences ----------
+
+export async function createExperience(req, res, next) {
+  try {
+    const data = req.validated.body;
+    const endDate = data.isCurrent ? null : data.endDate ?? null;
+
+    const result = await pool.query(
+      `INSERT INTO experiences (role, organization, description, start_date, end_date, location, experience_type, is_current, proof_url, display_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       RETURNING *`,
+      [
+        data.role,
+        data.organization,
+        data.description ?? "",
+        data.startDate,
+        endDate,
+        data.location ?? null,
+        data.experienceType ?? "Internship",
+        data.isCurrent ?? false,
+        data.proofUrl ?? null,
+        data.displayOrder ?? 0,
+      ]);
+
+    return res.status(201).json({ experience: toCamelCase(result.rows[0]) });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function updateExperience(req, res, next) {
+  try {
+    const { id } = req.validated.params;
+    const data = req.validated.body;
+
+    const existing = await pool.query(
+      "SELECT start_date, end_date, is_current FROM experiences WHERE id = $1",
+      [id]);
+    if (existing.rows.length === 0) {
+      return next(new AppError(404, "Experience not found", "EXPERIENCE_NOT_FOUND"));
+    }
+
+    const effectiveCurrent = Object.prototype.hasOwnProperty.call(data, "isCurrent") ? data.isCurrent : existing.rows[0].is_current;
+    const effectiveStart = data.startDate ?? existing.rows[0].start_date.toISOString().slice(0, 10);
+    const effectiveEnd = effectiveCurrent
+      ? null
+      : Object.prototype.hasOwnProperty.call(data, "endDate")
+        ? data.endDate
+        : existing.rows[0].end_date
+          ? existing.rows[0].end_date.toISOString().slice(0, 10)
+          : null;
+
+    if (effectiveEnd && effectiveEnd < effectiveStart) {
+      return next(new AppError(400, "endDate cannot be before startDate", "INVALID_DATE_RANGE"));
+    }
+
+    const normalized = { ...data };
+    if (effectiveCurrent) normalized.endDate = null;
+
+    const fields = [];
+    const values = [];
+    const map = {
+      role: "role",
+      organization: "organization",
+      description: "description",
+      startDate: "start_date",
+      endDate: "end_date",
+      location: "location",
+      experienceType: "experience_type",
+      isCurrent: "is_current",
+      proofUrl: "proof_url",
+      displayOrder: "display_order",
+    };
+
+    for (const [key, column] of Object.entries(map)) {
+      if (Object.prototype.hasOwnProperty.call(normalized, key)) {
+        values.push(normalized[key]);
+        fields.push(`${column} = $${values.length}`);
+      }
+    }
+
+    values.push(id);
+    const result = await pool.query(
+      `UPDATE experiences
+       SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $${values.length}
+       RETURNING *`,
+      values);
+
+    return res.status(200).json({ experience: toCamelCase(result.rows[0]) });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function deleteExperience(req, res, next) {
+  try {
+    const { id } = req.validated.params;
+    const result = await pool.query("DELETE FROM experiences WHERE id = $1 RETURNING id", [id]);
+
+    if (result.rows.length === 0) {
+      return next(new AppError(404, "Experience not found", "EXPERIENCE_NOT_FOUND"));
+    }
+
+    return res.status(200).json({ message: "Experience deleted successfully" });
+  } catch (error) {
+    return next(error);
+  }
+}

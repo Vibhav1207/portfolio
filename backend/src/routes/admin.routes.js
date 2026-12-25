@@ -1,12 +1,14 @@
 import express from "express";
 import {
   createCertificate,
+  createExperience,
   createProject,
   createProjectFeature,
   createTechnology,
   deleteCertificate,
   deleteComment,
   deleteContactMessage,
+  deleteExperience,
   deleteProject,
   deleteProjectFeature,
   deleteTechnology,
@@ -15,6 +17,7 @@ import {
   moderateComment,
   updateCertificate,
   updateContactMessageStatus,
+  updateExperience,
   updateProfile,
   updateProject,
   updateProjectFeature,
@@ -32,6 +35,7 @@ import { uploadSingleImage, uploadSinglePdf } from "../middleware/upload.middlew
 import { validate } from "../middleware/validate.middleware.js";
 import {
   createCertificateSchema,
+  createExperienceSchema,
   createFeatureSchema,
   createProjectSchema,
   createTechnologySchema,
@@ -43,6 +47,7 @@ import {
   projectIdParamSchema,
   updateCertificateSchema,
   updateContactStatusSchema,
+  updateExperienceSchema,
   updateFeatureSchema,
   updateProfileSchema,
   updateProjectSchema,
@@ -92,6 +97,14 @@ router.patch("/certificates/:id", validate(idParamSchema, "params"), validate(up
 router.delete("/certificates/:id", validate(idParamSchema, "params"), deleteCertificate);
 
 router.post("/certificates/:id/image", validate(idParamSchema, "params"), uploadSingleImage("image"), uploadCertificateImage);
+
+// ==================== EXPERIENCES ====================
+
+router.post("/experiences", validate(createExperienceSchema, "body"), createExperience);
+
+router.patch("/experiences/:id", validate(idParamSchema, "params"), validate(updateExperienceSchema, "body"), updateExperience);
+
+router.delete("/experiences/:id", validate(idParamSchema, "params"), deleteExperience);
 
 // ==================== PROFILE ====================
 

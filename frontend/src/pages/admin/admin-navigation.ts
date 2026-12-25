@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
 import type { IconType } from "react-icons";
-import { LuLayoutDashboard, LuFolder, LuCode, LuAward, LuUserRound, LuMessageSquare, LuInbox } from "react-icons/lu";
+import { LuLayoutDashboard, LuFolder, LuCode, LuAward, LuBriefcase, LuUserRound, LuMessageSquare, LuInbox } from "react-icons/lu";
 import AdminDashboard from "./AdminDashboard";
 import AdminProjects from "./AdminProjects";
 import AdminTechnologies from "./AdminTechnologies";
 import AdminCertificates from "./AdminCertificates";
+import AdminExperience from "./AdminExperience";
 import AdminProfile from "./AdminProfile";
 import AdminComments from "./AdminComments";
 import AdminInbox from "./AdminInbox";
@@ -44,6 +45,13 @@ export const adminNavigation: AdminNavigationItem[] = [
         path: "certificates",
         icon: LuAward,
         component: AdminCertificates,
+    },
+
+    {
+        label: "Experience",
+        path: "experience",
+        icon: LuBriefcase,
+        component: AdminExperience,
     },
 
     {

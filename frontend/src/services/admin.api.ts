@@ -216,3 +216,17 @@ export function updateContactStatus(id: number, status: ContactStatus): Promise<
 export function deleteContact(id: number): Promise<{ message: string }> {
   return apiRequest(`/admin/contacts/${id}`, { method: "DELETE", includeCsrf: true });
 }
+
+// ---------- Experiences ----------
+
+export function createExperience(input: import('../types/api').CreateExperienceInput): Promise<{ experience: import('../types/api').Experience }> {
+  return apiRequest('/admin/experiences', { method: 'POST', body: input, includeCsrf: true });
+}
+
+export function updateExperience(id: number, input: Partial<import('../types/api').CreateExperienceInput>): Promise<{ experience: import('../types/api').Experience }> {
+  return apiRequest(`/admin/experiences/${id}`, { method: 'PATCH', body: input, includeCsrf: true });
+}
+
+export function deleteExperience(id: number): Promise<{ message: string }> {
+  return apiRequest(`/admin/experiences/${id}`, { method: 'DELETE', includeCsrf: true });
+}

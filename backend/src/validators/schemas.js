@@ -214,3 +214,34 @@ export const loginSchema = z.object({
   identifier: z.string().trim().min(1).max(254),
   password: z.string().min(1).max(256),
 });
+
+export const createExperienceSchema = z
+  .object({
+    role: z.string().trim().min(1).max(150),
+    organization: z.string().trim().min(1).max(150),
+    description: z.string().trim().max(5000).default(""),
+    startDate: isoDateString,
+    endDate: isoDateString.nullable().optional(),
+    location: z.string().trim().max(150).nullable().optional(),
+    experienceType: z.string().trim().min(1).max(60).default("Internship"),
+    isCurrent: z.boolean().default(false),
+    proofUrl: optionalUrl,
+    displayOrder: z.coerce.number().int().min(0).default(0),
+  })
+  .refine((d) => !d.isCurrent || !d.endDate, "Ongoing experience cannot have an endDate")
+  .refine((d) => !d.endDate || d.endDate >= d.startDate, "endDate cannot be before startDate");
+
+export const updateExperienceSchema = z
+  .object({
+    role: z.string().trim().min(1).max(150).optional(),
+    organization: z.string().trim().min(1).max(150).optional(),
+    description: z.string().trim().max(5000).optional(),
+    startDate: isoDateString.optional(),
+    endDate: isoDateString.nullable().optional(),
+    location: z.string().trim().max(150).nullable().optional(),
+    experienceType: z.string().trim().min(1).max(60).optional(),
+    isCurrent: z.boolean().optional(),
+    proofUrl: optionalUrl,
+    displayOrder: z.coerce.number().int().min(0).optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, "At least one field must be provided");

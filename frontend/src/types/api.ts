@@ -257,3 +257,32 @@ export interface CreateContactInput {
   subject: string;
   message: string;
 }
+
+export interface Experience {
+  id: number;
+  role: string;
+  organization: string;
+  description: string;
+  startDate: string;
+  endDate: string | null;
+  location: string | null;
+  experienceType: string;
+  isCurrent: boolean;
+  proofUrl: string | null;
+  displayOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateExperienceInput {
+  role: string;
+  organization: string;
+  description?: string;
+  startDate: string;
+  endDate?: string | null;
+  location?: string | null;
+  experienceType?: string;
+  isCurrent?: boolean;
+  proofUrl?: string | null;
+  displayOrder?: number;
+}
