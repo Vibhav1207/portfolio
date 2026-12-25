@@ -4,6 +4,7 @@ import { LuAward, LuPlus, LuSearch, LuPencil, LuTrash2, LuArrowLeft, LuSave, LuI
 
 import type { Certificate, CreateCertificateInput, DatePrecision } from "../../types/api";
 import { formatCertificateDate, normalizeIssueDate, toInputIssueDate } from "../../utils/certificate-date";
+import DatePicker from "../../components/DatePicker";
 import { getCertificates } from "../../services/portfolio.api";
 import { createCertificate, updateCertificate, deleteCertificate, uploadCertificateImage } from "../../services/admin.api";
 
@@ -355,20 +356,21 @@ export default function AdminCertificates() {
 
                                 <label className="admin-form-field">
                                     Issue Date
-                                    {form.issueDatePrecision === "year" ? (
-                                        <input type="number" min={1900} max={2100} step={1} placeholder="YYYY" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />
-                                    ) : form.issueDatePrecision === "month" ? (
-                                        <input type="month" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />
-                                    ) : (
-                                        <input type="date" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />)}
+                                    <DatePicker
+                                        mode={form.issueDatePrecision}
+                                        value={form.issueDate}
+                                        onChange={(val) => updateField("issueDate", val)}
+                                        ariaLabel="Issue Date"
+                                        required />
                                 </label>
 
                                 <label className="admin-form-field">
                                     Expiry Date (Optional)
-
-                                    <input type="date" value={form.expiryDate} min={normalizeIssueDate(form.issueDate, form.issueDatePrecision) || undefined} onChange={(event) =>
-                                            updateField("expiryDate", event.target.value)
-                                        } />
+                                    <DatePicker
+                                        value={form.expiryDate}
+                                        min={normalizeIssueDate(form.issueDate, form.issueDatePrecision) || undefined}
+                                        onChange={(val) => updateField("expiryDate", val)}
+                                        ariaLabel="Expiry Date" />
                                 </label>
 
                                 <label className="admin-form-field admin-form-field--full">

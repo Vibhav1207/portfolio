@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { LuBriefcase, LuPlus, LuPencil, LuTrash2, LuArrowLeft, LuSave, LuTriangleAlert } from "react-icons/lu";
+import { LuBriefcase, LuPlus, LuPencil, LuTrash2, LuArrowLeft, LuSave, LuTriangleAlert, LuExternalLink } from "react-icons/lu";
 import type { CreateExperienceInput, Experience } from "../../types/api";
 import { getExperiences } from "../../services/portfolio.api";
 import { createExperience, updateExperience, deleteExperience } from "../../services/admin.api";
 import { formatCertificateDate } from "../../utils/certificate-date";
+import DatePicker from "../../components/DatePicker";
 import "../../styles/admin-projects.css";
 import "../../styles/admin-project-form.css";
 import "../../styles/admin-confirm.css";
@@ -48,6 +49,7 @@ export default function AdminExperience() {
 
     const [deleteTarget, setDeleteTarget] = useState<Experience | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const dialogRef = useRef<HTMLDialogElement>(null);
 
     async function loadExperiences() {
         setLoading(true);
@@ -66,6 +68,13 @@ export default function AdminExperience() {
     useEffect(() => {
         void loadExperiences();
     }, []);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        if (deleteTarget && !dialog.open) dialog.showModal();
+        if (!deleteTarget && dialog.open) dialog.close();
+    }, [deleteTarget]);
 
     function updateField<K extends keyof ExperienceForm>(key: K, value: ExperienceForm[K]) {
         setForm((prev) => ({ ...prev, [key]: value }));
@@ -102,6 +111,11 @@ export default function AdminExperience() {
         event.preventDefault();
         if (saving) return;
 
+        if (!form.isCurrent && form.endDate && form.endDate < form.startDate) {
+            setError("End date cannot be earlier than start date.");
+            return;
+        }
+
         setSaving(true);
         setError("");
         setSuccess("");
@@ -122,10 +136,10 @@ export default function AdminExperience() {
         try {
             if (mode === "edit" && editing) {
                 await updateExperience(editing.id, payload);
-                setSuccess("Experience updated.");
+                setSuccess("Experience updated successfully.");
             } else {
                 await createExperience(payload);
-                setSuccess("Experience added.");
+                setSuccess("Experience added successfully.");
             }
             await loadExperiences();
             setMode("list");
@@ -155,111 +169,138 @@ export default function AdminExperience() {
 
     if (mode !== "list") {
         return (
-            <section className="admin-projects">
-                <div className="admin-projects-header">
+            <section>
+                <button type="button" className="admin-form-back" disabled={saving} onClick={() => setMode("list")}>
+                    <LuArrowLeft size={16} /> Back to Experiences
+                </button>
+
+                <div className="admin-projects-heading">
                     <div>
-                        <button type="button" className="admin-button" onClick={() => setMode("list")}><LuArrowLeft />Back</button>
-                        <h2>{mode === "edit" ? "Edit Experience" : "Add Experience"}</h2>
+                        <h1>{mode === "edit" ? <>Edit <span>Experience</span></> : <>Add <span>Experience</span></>}</h1>
+                        <p>{mode === "edit" ? `Update ${editing?.role}.` : "Add a new role, internship, or milestone to your timeline."}</p>
                     </div>
                 </div>
 
-                {error && (<p className="admin-message admin-error" role="alert">{error}</p>)}
+                {error && (<p className="admin-form-error" role="alert" style={{ marginBottom: 20 }}>{error}</p>)}
 
-                <form className="admin-form" onSubmit={handleSubmit}>
-                    <div className="admin-form-grid">
-                        <label className="admin-form-field">
-                            Role / Position
-                            <input type="text" value={form.role} onChange={(e) => updateField("role", e.target.value)} required />
-                        </label>
+                <form className="admin-project-form" onSubmit={handleSubmit}>
+                    <fieldset disabled={saving}>
+                        <div className="admin-form-section">
+                            <h2>Role Details</h2>
+                            <div className="admin-form-grid">
+                                <label className="admin-form-field">
+                                    Role / Position
+                                    <input type="text" value={form.role} onChange={(e) => updateField("role", e.target.value)} required />
+                                </label>
 
-                        <label className="admin-form-field">
-                            Organization
-                            <input type="text" value={form.organization} onChange={(e) => updateField("organization", e.target.value)} required />
-                        </label>
+                                <label className="admin-form-field">
+                                    Organization
+                                    <input type="text" value={form.organization} onChange={(e) => updateField("organization", e.target.value)} required />
+                                </label>
 
-                        <label className="admin-form-field">
-                            Type
-                            <select value={form.experienceType} onChange={(e) => updateField("experienceType", e.target.value)}>
-                                <option value="Internship">Internship</option>
-                                <option value="Full-time">Full-time</option>
-                                <option value="Part-time">Part-time</option>
-                                <option value="Freelance">Freelance</option>
-                                <option value="Volunteer">Volunteer</option>
-                                <option value="Open Source">Open Source</option>
-                            </select>
-                        </label>
+                                <label className="admin-form-field">
+                                    Experience Type
+                                    <select value={form.experienceType} onChange={(e) => updateField("experienceType", e.target.value)}>
+                                        <option value="Internship">Internship</option>
+                                        <option value="Full-time">Full-time</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Volunteer">Volunteer</option>
+                                        <option value="Open Source">Open Source</option>
+                                    </select>
+                                </label>
 
-                        <label className="admin-form-field">
-                            Location (Optional)
-                            <input type="text" value={form.location} onChange={(e) => updateField("location", e.target.value)} placeholder="Remote / City" />
-                        </label>
+                                <label className="admin-form-field">
+                                    Location (Optional)
+                                    <input type="text" value={form.location} onChange={(e) => updateField("location", e.target.value)} placeholder="Remote / City" />
+                                </label>
 
-                        <label className="admin-form-field">
-                            Start Date
-                            <input type="date" value={form.startDate} onChange={(e) => updateField("startDate", e.target.value)} required />
-                        </label>
+                                <label className="admin-form-field">
+                                    Start Date
+                                    <DatePicker value={form.startDate} onChange={(val) => updateField("startDate", val)} ariaLabel="Start Date" required />
+                                </label>
 
-                        <label className="admin-form-field">
-                            End Date (Optional)
-                            <input type="date" value={form.endDate} min={form.startDate || undefined} disabled={form.isCurrent} onChange={(e) => updateField("endDate", e.target.value)} />
-                        </label>
+                                <label className="admin-form-field">
+                                    End Date (Optional)
+                                    <DatePicker value={form.endDate} min={form.startDate || undefined} disabled={form.isCurrent} onChange={(val) => updateField("endDate", val)} ariaLabel="End Date" />
+                                </label>
 
-                        <label className="admin-form-checkbox">
-                            <input type="checkbox" checked={form.isCurrent} onChange={(e) => { updateField("isCurrent", e.target.checked); if (e.target.checked) updateField("endDate", ""); }} />
-                            Currently working here
-                        </label>
+                                <label className="admin-form-checkbox">
+                                    <input type="checkbox" checked={form.isCurrent} onChange={(e) => { updateField("isCurrent", e.target.checked); if (e.target.checked) updateField("endDate", ""); }} />
+                                    Currently working here (ongoing)
+                                </label>
 
-                        <label className="admin-form-field">
-                            Display Order
-                            <input type="number" min={0} value={form.displayOrder} onChange={(e) => updateField("displayOrder", Number(e.target.value))} />
-                        </label>
+                                <label className="admin-form-field">
+                                    Display Order
+                                    <input type="number" min={0} value={form.displayOrder} onChange={(e) => updateField("displayOrder", Number(e.target.value))} />
+                                </label>
 
-                        <label className="admin-form-field admin-form-field--full">
-                            Proof / Reference URL (Optional)
-                            <input type="url" value={form.proofUrl} onChange={(e) => updateField("proofUrl", e.target.value)} placeholder="https://..." />
-                        </label>
+                                <label className="admin-form-field admin-form-field--full">
+                                    Proof / Reference URL (Optional)
+                                    <input type="url" value={form.proofUrl} onChange={(e) => updateField("proofUrl", e.target.value)} placeholder="https://..." />
+                                </label>
 
-                        <label className="admin-form-field admin-form-field--full">
-                            Description
-                            <textarea rows={4} value={form.description} onChange={(e) => updateField("description", e.target.value)} />
-                        </label>
-                    </div>
+                                <label className="admin-form-field admin-form-field--full">
+                                    Description
+                                    <textarea rows={5} value={form.description} onChange={(e) => updateField("description", e.target.value)} placeholder="Describe your responsibilities and impact..." />
+                                </label>
+                            </div>
+                        </div>
 
-                    <div className="admin-form-actions">
-                        <button type="submit" className="admin-button admin-button--primary" disabled={saving}>
-                            <LuSave />{saving ? "Saving..." : mode === "edit" ? "Save Changes" : "Create Experience"}
-                        </button>
-                    </div>
+                        <div className="admin-form-actions">
+                            <button type="button" className="admin-form-cancel" onClick={() => setMode("list")}>Cancel</button>
+                            <button type="submit" className="admin-submit" style={{ width: "auto", marginTop: 0, padding: "12px 24px" }}>
+                                <LuSave size={16} /> {saving ? "Saving..." : mode === "edit" ? "Save Changes" : "Create Experience"}
+                            </button>
+                        </div>
+                    </fieldset>
                 </form>
             </section>);
     }
 
     return (
-        <section className="admin-projects">
-            <div className="admin-projects-header">
+        <section>
+            <div className="admin-projects-heading">
                 <div>
-                    <h2><LuBriefcase /> Experience</h2>
-                    <p>Manage your career and internship timeline.</p>
+                    <h1>Experience <span>Timeline</span></h1>
+                    <p>Manage roles, internships, and milestones displayed in your portfolio.</p>
                 </div>
-                <button type="button" className="admin-button admin-button--primary" onClick={openCreate}><LuPlus />Add Experience</button>
+
+                <div className="admin-project-heading-actions">
+                    <div className="admin-project-count">
+                        <LuBriefcase size={20} />
+                        <strong>{experiences.length}</strong>
+                        <span>Total</span>
+                    </div>
+
+                    <button type="button" className="admin-submit" style={{ width: "auto", marginTop: 0, padding: "12px 20px" }} onClick={openCreate}>
+                        <LuPlus size={18} /> Add Experience
+                    </button>
+                </div>
             </div>
 
-            {success && (<p className="admin-message" role="status">{success}</p>)}
-            {error && (<p className="admin-message admin-error" role="alert">{error}</p>)}
+            {success && (<p className="admin-form-success" role="status">{success}</p>)}
+            {error && (<p className="admin-form-error" role="alert" style={{ marginBottom: 18 }}>{error}</p>)}
 
             {loading ? (
-                <p className="admin-message" role="status">Loading experiences...</p>
+                <div className="admin-project-state" role="status">
+                    <LuBriefcase />
+                    <p>Loading experiences...</p>
+                </div>
             ) : experiences.length === 0 ? (
-                <p className="admin-message">No experiences added yet.</p>
+                <div className="admin-project-state">
+                    <LuBriefcase />
+                    <p>No experiences added yet. Add your first role to build your timeline.</p>
+                </div>
             ) : (
-                <div className="admin-table-wrapper">
-                    <table className="admin-table">
+                <div className="admin-project-table-wrapper">
+                    <table className="admin-project-table">
                         <thead>
                             <tr>
-                                <th>Role</th>
-                                <th>Organization</th>
+                                <th>Role &amp; Organization</th>
                                 <th>Type</th>
                                 <th>Dates</th>
+                                <th>Status</th>
                                 <th>Order</th>
                                 <th>Actions</th>
                             </tr>
@@ -267,18 +308,35 @@ export default function AdminExperience() {
                         <tbody>
                             {experiences.map((item) => (
                                 <tr key={item.id}>
-                                    <td><strong>{item.role}</strong></td>
-                                    <td>{item.organization}</td>
-                                    <td>{item.experienceType}</td>
                                     <td>
+                                        <div className="admin-project-text">
+                                            <strong>{item.role}</strong>
+                                            <p>{item.organization}{item.location ? ` · ${item.location}` : ""}</p>
+                                        </div>
+                                    </td>
+                                    <td><span className="admin-project-tag">{item.experienceType}</span></td>
+                                    <td className="admin-project-muted">
                                         {formatCertificateDate(item.startDate, "month")} –{" "}
                                         {item.isCurrent ? "Present" : item.endDate ? formatCertificateDate(item.endDate, "month") : "—"}
                                     </td>
-                                    <td>{item.displayOrder}</td>
                                     <td>
-                                        <div className="admin-table-actions">
-                                            <button type="button" className="admin-icon-button" aria-label={`Edit ${item.role}`} onClick={() => openEdit(item)}><LuPencil /></button>
-                                            <button type="button" className="admin-icon-button is-danger" aria-label={`Delete ${item.role}`} onClick={() => setDeleteTarget(item)}><LuTrash2 /></button>
+                                        <span className={`admin-project-status${item.isCurrent ? " is-featured" : ""}`}>
+                                            {item.isCurrent ? "Ongoing" : "Completed"}
+                                        </span>
+                                    </td>
+                                    <td className="admin-project-muted">{item.displayOrder}</td>
+                                    <td>
+                                        <div className="admin-project-tags">
+                                            {item.proofUrl && (
+                                                <a href={item.proofUrl} target="_blank" rel="noopener noreferrer" className="admin-project-view" aria-label={`Open reference for ${item.role}`}>
+                                                    <LuExternalLink />
+                                                </a>)}
+                                            <button type="button" className="admin-project-view" onClick={() => openEdit(item)} aria-label={`Edit ${item.role}`}>
+                                                <LuPencil /> Edit
+                                            </button>
+                                            <button type="button" className="admin-delete-trigger" onClick={() => setDeleteTarget(item)} aria-label={`Delete ${item.role}`}>
+                                                <LuTrash2 />
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>))}
@@ -286,17 +344,18 @@ export default function AdminExperience() {
                     </table>
                 </div>)}
 
-            {deleteTarget && (
-                <div className="admin-confirm-overlay" role="dialog" aria-modal="true" aria-label="Confirm delete experience">
-                    <div className="admin-confirm-card">
-                        <LuTriangleAlert />
-                        <h3>Delete Experience?</h3>
-                        <p>Remove <strong>{deleteTarget.role}</strong> at {deleteTarget.organization}?</p>
-                        <div className="admin-confirm-actions">
-                            <button type="button" className="admin-button" disabled={deleting} onClick={() => setDeleteTarget(null)}>Cancel</button>
-                            <button type="button" className="admin-button admin-button--danger" disabled={deleting} onClick={confirmDelete}>{deleting ? "Deleting..." : "Delete"}</button>
-                        </div>
+            <dialog ref={dialogRef} className="admin-confirm-dialog" onCancel={(e) => { e.preventDefault(); if (!deleting) setDeleteTarget(null); }}>
+                {deleteTarget && (<>
+                    <div className="admin-confirm-icon"><LuTriangleAlert /></div>
+                    <h2>Delete Experience?</h2>
+                    <p>Remove <strong>{deleteTarget.role}</strong> at <strong>{deleteTarget.organization}</strong>? This action cannot be undone.</p>
+                    <div className="admin-confirm-actions">
+                        <button type="button" className="admin-form-cancel" disabled={deleting} onClick={() => setDeleteTarget(null)}>Cancel</button>
+                        <button type="button" className="admin-submit" style={{ width: "auto", marginTop: 0, padding: "12px 24px" }} disabled={deleting} onClick={confirmDelete}>
+                            {deleting ? "Deleting..." : "Delete"}
+                        </button>
                     </div>
-                </div>)}
+                </>)}
+            </dialog>
         </section>);
 }

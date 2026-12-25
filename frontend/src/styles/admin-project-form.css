@@ -56,6 +56,7 @@
 }
 
 .admin-form-field input,
+.admin-form-field select,
 .admin-form-field textarea {
     width: 100%;
     padding: 13px 15px;
@@ -73,9 +74,77 @@
 }
 
 .admin-form-field input:focus,
+.admin-form-field select:focus,
 .admin-form-field textarea:focus {
     border-color: #bb2d1b;
     outline: 1px solid #bb2d1b;
+}
+
+.admin-form-field input:disabled,
+.admin-form-field select:disabled,
+.admin-form-field textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-date-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-date-picker input {
+    padding-right: 44px;
+    color-scheme: dark;
+}
+
+.admin-date-picker input[type="date"]::-webkit-calendar-picker-indicator,
+.admin-date-picker input[type="month"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    cursor: pointer;
+}
+
+.admin-date-trigger {
+    position: absolute;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #c8a274;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-date-trigger:hover:not(:disabled) {
+    color: #f2e4ca;
+    background: rgba(187, 45, 27, 0.2);
+}
+
+.admin-date-trigger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.admin-date-picker.is-disabled {
+    opacity: 0.7;
+}
+
+.admin-form-success {
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 1px solid #4d7c55;
+    border-radius: 7px;
+    background: rgba(53, 97, 61, 0.16);
+    font-size: 14px;
+    color: #b7e1be;
 }
 
 .admin-form-field input::placeholder,
