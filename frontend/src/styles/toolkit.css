@@ -1,0 +1,512 @@
+/* ==============================
+   TOOLKIT SECTION
+============================== */
+
+.toolkit {
+    position: relative;
+    padding: 55px 6% 75px;
+
+    background: #0d0d0d url("../assets/toolkit-background.png") center / cover no-repeat;
+
+    color: #f2e4ca;
+    overflow: hidden;
+}
+
+.toolkit-container {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5%;
+}
+
+.toolkit-main {
+    min-width: 0;
+}
+
+.toolkit-main h2 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(32px, 3.3vw, 60px);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.toolkit-main h2 span {
+    color: #d94029;
+}
+
+.toolkit-description {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 360px;
+    margin-top: 10px;
+}
+
+/* ==============================
+   KATANA
+============================== */
+
+.toolkit-carousel {
+    position: relative;
+    margin-top: 30px;
+    padding-top: 9.2%;
+}
+
+.toolkit-katana {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+
+    background:
+        url("../assets/katana.png") center / contain no-repeat;
+
+    transform: translateY(-23%);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ==============================
+   TECHNOLOGY CARDS
+============================== */
+
+.toolkit-track {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    margin-left: 25%;
+    padding: 0 5px 16px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #bb2d1b transparent;
+
+    z-index: 2;
+}
+
+.technology-item {
+    flex: 0 0 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform-origin: top center;
+}
+
+.technology-rope {
+    width: 6px;
+    height: 28px;
+
+    background: repeating-linear-gradient(45deg,
+            #a94025 0px,
+            #a94025 3px,
+            #e6ac72 3px,
+            #e6ac72 5px);
+
+    border-radius: 3px;
+}
+
+.technology-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 6px;
+
+    background: linear-gradient(145deg,
+            #48251c,
+            #221713);
+
+    border: 1px solid #aa6242;
+    border-radius: 7px;
+
+    box-shadow: inset 0 0 0 3px #291a15;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==============================
+   TOOLKIT BUTTON
+============================== */
+
+.toolkit-actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.toolkit-actions button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 6px;
+
+    background: #bb2d1b;
+    color: #f2e4ca;
+
+    font-weight: 600;
+}
+
+/* ==============================
+   PORTFOLIO STATS
+============================== */
+
+.portfolio-stats {
+    padding: 28px;
+
+    background: #f2e4ca;
+    color: #17130f;
+
+    clip-path: polygon(3% 1%, 98% 0%, 100% 96%,
+            95% 100%, 0% 98%, 1% 4%);
+}
+
+.portfolio-stats h3 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: clamp(24px, 2.1vw, 40px);
+
+    margin-bottom: 24px;
+}
+
+.portfolio-stats h3 span {
+    color: #bb2d1b;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px;
+    margin-top: 14px;
+
+    border: 1px solid #8d7960;
+    border-radius: 7px;
+
+    font-weight: 600;
+}
+
+.stat-card strong {
+    padding: 8px 18px;
+
+    background: #bb2d1b;
+    color: #f2e4ca;
+
+    font-size: 26px;
+    border-radius: 4px;
+}
+
+/* ==============================
+   RESPONSIVE LAYOUT
+============================== */
+
+@media (max-width: 1000px) {
+    .toolkit-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .portfolio-stats {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .toolkit {
+        padding: 45px 5% 50px;
+    }
+
+    .toolkit-track {
+        margin-left: 22%;
+        gap: 10px;
+    }
+
+    .technology-item {
+        flex-basis: 88px;
+    }
+
+    .technology-card {
+        min-height: 92px;
+        font-size: 12px;
+    }
+
+    .technology-rope {
+        height: 20px;
+        width: 4px;
+    }
+
+    .portfolio-stats {
+        padding: 22px;
+    }
+}
+
+.technology-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+}
+
+.technology-card {
+    border: 1px solid #bd7950;
+    border-radius: 10px 10px 6px 6px;
+}
+
+@media (min-width: 1101px) {
+    .technology-item {
+        flex-basis: max(86px, calc((100% - 70px) / 6));
+    }
+}
+
+.portfolio-stats {
+    background: #f2e4ca url("../assets/about-mobile.png") center 75% / auto 350% no-repeat;
+}
+
+@media (max-width: 1000px) {
+    .toolkit {
+        background-image:
+            linear-gradient(180deg,
+                rgba(13, 13, 13, 0.65),
+                transparent 45%),
+            url("../assets/toolkit-background.png");
+    }
+}
+
+.toolkit-track {
+    margin-right: 42px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5px;
+}
+
+.toolkit-track::-webkit-scrollbar {
+    display: none;
+}
+
+.technology-item {
+    scroll-snap-align: start;
+}
+
+.toolkit-arrow {
+    position: absolute;
+    bottom: 55px;
+    z-index: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    border: 1px solid #a98560;
+    border-radius: 50%;
+
+    background: #15110e;
+    color: #f2e4ca;
+
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background-color 0.25s ease;
+}
+
+.toolkit-arrow--left {
+    left: calc(25% - 42px);
+}
+
+.toolkit-arrow--right {
+    right: 0;
+}
+
+.toolkit-arrow:not(:disabled):hover {
+    background-color: #bb2d1b;
+}
+
+.toolkit-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .toolkit-arrow {
+        width: 28px;
+        height: 28px;
+        bottom: 48px;
+    }
+
+    .toolkit-arrow--left {
+        left: calc(22% - 34px);
+    }
+
+    .toolkit-track {
+        margin-right: 34px;
+    }
+}
+
+.toolkit-carousel {
+    padding-top: 7.8%;
+}
+
+.technology-rope {
+    position: relative;
+    width: 6px;
+    height: 40px;
+
+    background: repeating-linear-gradient(45deg,
+            #9c3821 0px,
+            #9c3821 3px,
+            #dda16b 3px,
+            #dda16b 5px);
+}
+
+.technology-rope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 10px;
+    height: 13px;
+
+    border: 1px solid #e6ac72;
+    border-radius: 4px;
+
+    background: repeating-linear-gradient(0deg,
+            #853420 0px,
+            #853420 2px,
+            #c67b4b 2px,
+            #c67b4b 4px);
+}
+
+.technology-rope::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+
+    width: 9px;
+    height: 6px;
+
+    transform: translateX(-50%);
+
+    background: #a94d2c;
+    border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+    .technology-rope {
+        height: 26px;
+        width: 4px;
+    }
+
+    .technology-rope::before {
+        width: 7px;
+        height: 9px;
+    }
+}
+
+.technology-card {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+
+    padding: 22px 6px 12px;
+    margin-top: -8px;
+
+    background: transparent url("../assets/technology-tag.png") center / 100% 100% no-repeat;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: #f2e4ca;
+
+    transition: filter 0.3s ease;
+}
+
+.technology-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+}
+
+.technology-rope {
+    z-index: 3;
+}
+
+.technology-item:hover .technology-card {
+    filter: brightness(1.12);
+}
+
+@media (max-width: 600px) {
+    .technology-card {
+        padding: 18px 5px 10px;
+        margin-top: -7px;
+    }
+
+    .technology-icon {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 6px;
+    }
+}
+
+.stat-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-card strong {
+    min-width: 65px;
+    text-align: center;
+
+    border-radius: 0;
+
+    background: #bb2d1b;
+
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+}
+
+/* View All Technologies brush button */
+
+.toolkit-actions button {
+    position: relative;
+    isolation: isolate;
+
+    background: transparent;
+    padding: 13px 32px;
+}
+
+.toolkit-actions button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: #bb2d1b;
+
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+
+    transition: background-color 0.25s ease;
+}
+
+.toolkit-actions button:not(:disabled):hover::before {
+    background: #8c2015;
+}
