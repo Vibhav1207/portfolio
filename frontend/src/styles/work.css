@@ -603,62 +603,64 @@
    TECHNOLOGY CATEGORIES
 ==================================== */
 
+.work-technology-groups,
 .technology-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.technology-group {
+    min-width: 0;
 }
 
 .technology-category {
     font-family: var(--font-heading, Georgia, serif);
-    font-size: 32px;
+    font-size: 24px;
     font-style: italic;
     text-transform: capitalize;
-    margin-bottom: 18px;
-    padding-bottom: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 7px;
     border-bottom: 1px solid #a99676;
     color: #bb2d1b;
 }
 
-/* ====================================
-   TECH STACK CARDS
-==================================== */
-
 .work-technologies-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
 }
 
 .work-technology-card {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 18px;
+    gap: 12px;
+    min-height: 76px;
+    padding: 10px 12px;
     background: rgba(242, 228, 202, 0.45);
     border: 1px solid #a99676;
-    border-radius: 10px;
+    border-radius: 9px;
     transition: transform 0.25s ease;
 }
 
 .work-technology-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 .work-technology-icon {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 76px;
+    width: 48px;
     aspect-ratio: 4 / 5;
-    padding: 14px 10px 5px;
-    background:
-        url("../assets/technology-tag.webp") center / 100% 100% no-repeat;
+    padding: 9px 7px 4px;
+    background: url("../assets/technology-tag.webp") center / 100% 100% no-repeat;
 }
 
 .work-technology-icon img {
-    width: 36px;
-    height: 36px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
 }
 
@@ -667,15 +669,16 @@
 }
 
 .work-technology-content h3 {
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 700;
+    line-height: 1.25;
     overflow-wrap: anywhere;
 }
 
 .work-technology-content p {
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 2px;
     color: #796a59;
 }
 
@@ -685,25 +688,27 @@
 
 @media (max-width: 1000px) {
     .certificates-grid,
-    .work-technologies-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+    .work-technology-groups,
+    .technology-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
     .certificates-grid,
-    .work-technologies-grid {
+    .work-technology-groups,
+    .technology-groups {
         grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
     .work-technology-card {
-        padding: 14px;
-        gap: 14px;
+        padding: 10px 12px;
+        gap: 12px;
     }
 
     .technology-category {
-        font-size: 26px;
+        font-size: 22px;
     }
 }
 
