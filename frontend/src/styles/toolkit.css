@@ -484,8 +484,6 @@
     mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
 }
 
-/* View All Technologies brush button */
-
 .toolkit-actions button {
     position: relative;
     isolation: isolate;
@@ -509,4 +507,20 @@
 
 .toolkit-actions button:not(:disabled):hover::before {
     background: #8c2015;
+}
+
+.technology-icon {
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.technology-card span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.toolkit-message {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #f2e4ca;
 }

@@ -1,13 +1,41 @@
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Toolkit from "./components/Toolkit";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import HomePage from "./pages/HomePage";
+import ProjectDetails from "./pages/ProjectDetails";
+
+export type WorkTab =
+  | "projects"
+  | "certificates"
+  | "technologies";
 
 export default function App() {
   return (
-    <>
-      <Hero />
-      <About />
-      <Toolkit />
-    </>
+    <BrowserRouter>
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={<HomePage />}
+        />
+
+        <Route
+          path="/projects/:slug"
+          element={<ProjectDetails />}
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
