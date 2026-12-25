@@ -1,0 +1,336 @@
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about {
+    position: relative;
+    min-height: clamp(400px, 33.33vw, 720px);
+
+    background: #f2e4ca url("../assets/about-background.png") left center / cover no-repeat;
+
+    color: #17130f;
+    overflow: hidden;
+}
+
+/* ==============================
+   SECTION LAYOUT
+============================== */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 4%;
+    align-items: center;
+
+    width: 100%;
+    min-height: inherit;
+    padding: 60px 6% 100px;
+}
+
+.about-artwork {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.about-content {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 100%;
+    max-width: 750px;
+}
+
+/* ==============================
+   SECTION LABEL
+============================== */
+
+.about-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.about-label::after {
+    content: "";
+    width: 65px;
+    height: 2px;
+    background: #bb2d1b;
+}
+
+/* ==============================
+   TYPOGRAPHY
+============================== */
+
+.about-content h2 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(48px, 5.5vw, 95px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.15;
+
+    margin: 14px 0 20px;
+}
+
+.about-content h2 span {
+    color: #bb2d1b;
+}
+
+.about-content p {
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.about-button {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 26px;
+
+    border: 1px solid #17130f;
+    border-radius: 8px;
+
+    color: #17130f;
+
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Download CV hover */
+
+.about-button:not(.about-button--primary):hover {
+    background-color: #17130f;
+    color: #f2e4ca;
+}
+
+/* Primary brush-stroke button */
+
+.about-button--primary {
+    background: transparent;
+    border: none;
+    padding: 13px 32px;
+
+    color: #f2e4ca;
+}
+
+.about-button--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-color: #bb2d1b;
+
+    -webkit-mask:
+        url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+
+    mask:
+        url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Button interactions */
+
+.about-button:hover {
+    transform: translateY(-3px);
+}
+
+.about-button--primary:hover::before {
+    background-color: #8c2015;
+}
+
+.about-button:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.about-button:focus-visible {
+    outline: 2px solid #bb2d1b;
+    outline-offset: 5px;
+}
+
+/* ==============================
+   SCROLL REVEAL ANIMATION
+============================== */
+
+.about-content.is-visible>* {
+    animation: aboutReveal 0.65s ease both;
+}
+
+.about-content.is-visible h2 {
+    animation-delay: 0.1s;
+}
+
+.about-content.is-visible p {
+    animation-delay: 0.2s;
+}
+
+.about-content.is-visible .about-actions {
+    animation-delay: 0.3s;
+}
+
+@keyframes aboutReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   TABLET: SAME DESKTOP DESIGN
+============================== */
+
+@media (min-width: 681px) and (max-width: 1100px) {
+    .about {
+        min-height: clamp(420px, 56.25vw, 620px);
+
+        background-image: url("../assets/about-tablet.png");
+        background-size: 100% 100%;
+        background-position: center;
+    }
+
+    .about-container {
+        grid-template-columns: 35% minmax(0, 1fr);
+        gap: 4%;
+        padding: 40px 5% 75px;
+    }
+
+    .about-content h2 {
+        font-size: clamp(38px, 5vw, 65px);
+        margin: 12px 0 16px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .about-actions {
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .about-button {
+        font-size: 13px;
+        padding: 11px 18px;
+    }
+}
+
+/* ==============================
+   MOBILE: FULL ILLUSTRATED DESIGN
+============================== */
+
+@media (max-width: 680px) {
+    .about {
+        min-height: auto;
+        background: #f2e4ca;
+
+        border-style: solid;
+        border-color: transparent;
+        border-width: 76.7vw 0 20vw;
+
+        border-image-source:
+            url("../assets/about-mobile.png");
+
+        border-image-slice: 46% 0 12% 0 fill;
+        border-image-repeat: stretch;
+    }
+
+    .about-container {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        gap: 0;
+        padding: 15px 7% 30px;
+    }
+
+    .about-artwork {
+        display: none;
+    }
+
+    .about-content {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .about-content h2 {
+        font-size: clamp(34px, 9vw, 54px);
+        margin: 12px 0 18px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .about-actions {
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .about-button {
+        font-size: 13px;
+        padding: 11px 18px;
+    }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-content.is-visible>* {
+        animation: none;
+    }
+
+    .about-button,
+    .about-button--primary::before {
+        transition: none;
+    }
+
+    .about-button:hover,
+    .about-button:active {
+        transform: none;
+    }
+}
