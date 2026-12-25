@@ -12,7 +12,7 @@
     border-width:
         clamp(24px, 6.67vw, 130px) 0 clamp(32px, 9vw, 150px);
     border-image-source:
-        url("../assets/work-background.png");
+        url("../assets/work-background.webp");
     border-image-slice: 20% 0 27% 0 fill;
     border-image-repeat: stretch;
 }
@@ -238,7 +238,7 @@
     width: clamp(100px, 15vw, 240px);
     aspect-ratio: 1;
     background:
-        url("../assets/project-brush.png") top left / contain no-repeat;
+        url("../assets/project-brush.webp") top left / contain no-repeat;
     pointer-events: none;
     z-index: 2;
 }
@@ -251,7 +251,7 @@
     width: clamp(160px, 18vw, 320px);
     aspect-ratio: 3 / 2;
     background:
-        url("../assets/project-mountain.png") bottom right / contain no-repeat;
+        url("../assets/project-mountain.webp") bottom right / contain no-repeat;
     opacity: 0.85;
     pointer-events: none;
     z-index: 0;
@@ -643,7 +643,7 @@
     aspect-ratio: 4 / 5;
     padding: 14px 10px 5px;
     background:
-        url("../assets/technology-tag.png") center / 100% 100% no-repeat;
+        url("../assets/technology-tag.webp") center / 100% 100% no-repeat;
 }
 
 .work-technology-icon img {

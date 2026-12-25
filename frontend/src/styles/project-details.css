@@ -14,7 +14,7 @@
 .details-hero {
     position: relative;
     padding: 45px 0 90px;
-    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    background: #11100e url("../assets/toolkit-background.webp") center / cover no-repeat;
     color: var(--details-paper);
 }
 
@@ -165,7 +165,7 @@
     left: 0;
     width: 32%;
     height: 55%;
-    background: url("../assets/project-brush.png") top left / contain no-repeat;
+    background: url("../assets/project-brush.webp") top left / contain no-repeat;
     pointer-events: none;
     z-index: 2;
 }
@@ -203,7 +203,7 @@
 
 .details-overview {
     padding: 90px 0 110px;
-    background-image: url("../assets/work-background.png");
+    background-image: url("../assets/work-background.webp");
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -308,7 +308,7 @@
     bottom: 0;
     width: 180px;
     height: 150px;
-    background: url("../assets/project-mountain.png") bottom right / contain no-repeat;
+    background: url("../assets/project-mountain.webp") bottom right / contain no-repeat;
     opacity: 0.35;
     pointer-events: none;
     z-index: -1;
@@ -347,7 +347,7 @@
     display: flex;
     justify-content: center;
     padding: 55px 20px;
-    background: #11100e url("../assets/toolkit-background.png") center bottom / cover no-repeat;
+    background: #11100e url("../assets/toolkit-background.webp") center bottom / cover no-repeat;
     color: var(--details-paper);
 }
 

@@ -9,6 +9,7 @@ import Contact from "../components/Contact";
 import FloatingNav from "../components/FloatingNav";
 import Footer from "../components/Footer";
 import { getProfile } from "../services/portfolio.api";
+import { setPageSeo } from "../utils/seo";
 import type { PortfolioProfile } from "../types/api";
 import type { WorkTab } from "../App";
 import "../styles/responsive-art.css";
@@ -23,6 +24,10 @@ export default function HomePage() {
         useState<PortfolioProfile | null>(null);
 
     const { hash } = useLocation();
+
+    useEffect(() => {
+        setPageSeo({ title: "Vibhav Patel | Web Developer" });
+    }, []);
 
     useEffect(() => {
         let cancelled = false;

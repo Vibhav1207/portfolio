@@ -1,26 +1,35 @@
-# Example systemd unit for the Crimson Blade Express backend
-# Place at /etc/systemd/system/portfolio-backend.service
-# Then run:
+# systemd service template for Portfolio V2 Express backend
+# Copy to /etc/systemd/system/portfolio-backend.service
+# Commands:
 #   sudo systemctl daemon-reload
 #   sudo systemctl enable --now portfolio-backend
 
 [Unit]
-Description=Crimson Blade Portfolio Backend API
-After=network.target postgresql.service
-Wants=postgresql.service
+Description=Portfolio V2 Express API
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
 
 [Service]
 Type=simple
-User=ubuntu
-WorkingDirectory=/var/www/portfolio/backend
-Environment=NODE_ENV=production
-ExecStart=/usr/bin/node --env-file-if-exists=.env src/server.js
+User=portfolio
+Group=portfolio
+WorkingDirectory=/var/www/portfolio/current/backend
+EnvironmentFile=/etc/portfolio/backend.env
+ExecStart=/usr/bin/node src/server.js
 Restart=on-failure
 RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGTERM
 StandardOutput=journal
 StandardError=journal
+SyslogIdentifier=portfolio-backend
+
+# Security hardening
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/portfolio/uploads
 
 [Install]
 WantedBy=multi-user.target

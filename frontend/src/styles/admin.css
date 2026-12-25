@@ -5,7 +5,7 @@
     justify-content: center;
     min-height: 100vh;
     padding: 90px 20px 50px;
-    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    background: #11100e url("../assets/toolkit-background.webp") center / cover no-repeat;
     color: #f2e4ca;
 }
 
@@ -31,7 +31,7 @@
     width: 100%;
     max-width: 470px;
     padding: 42px;
-    background: #f2e4ca url("../assets/work-background.png") center / cover no-repeat;
+    background: #f2e4ca url("../assets/work-background.webp") center / cover no-repeat;
     color: #17130f;
     border: 1px solid #ac9270;
     border-radius: 12px;

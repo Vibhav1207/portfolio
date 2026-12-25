@@ -1,0 +1,14 @@
+# systemd timer template for daily Portfolio V2 backups
+# Copy to /etc/systemd/system/portfolio-backup.timer
+# Enable with: sudo systemctl daemon-reload && sudo systemctl enable --now portfolio-backup.timer
+
+[Unit]
+Description=Run Portfolio V2 Backup Daily
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

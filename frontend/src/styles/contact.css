@@ -11,7 +11,7 @@
     content: "";
     position: absolute;
     inset: -7% 0;
-    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    background: #11100e url("../assets/toolkit-background.webp") center / cover no-repeat;
     pointer-events: none;
     z-index: 0;
 }
@@ -69,7 +69,7 @@
     position: relative;
     isolation: isolate;
     padding: 30px;
-    background: #f2e4ca url("../assets/work-background.png") center / cover no-repeat;
+    background: #f2e4ca url("../assets/work-background.webp") center / cover no-repeat;
     color: #17130f;
     clip-path: polygon(1.5% 0, 98% 0.5%, 100% 98%, 97% 100%, 0 99%, 0.5% 2%);
 }

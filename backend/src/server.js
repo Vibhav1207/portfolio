@@ -2,8 +2,8 @@ import app from "./app.js";
 import { pool } from "./config/db.js";
 import { env } from "./config/env.js";
 
-const server = app.listen(env.port, () => {
-  console.log(`Server running on port ${env.port} (${env.nodeEnv})`);
+const server = app.listen(env.port, env.host, () => {
+  console.log(`Server running on http://${env.host}:${env.port} (${env.nodeEnv})`);
 });
 
 async function shutdown(signal) {

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { LuArrowLeft, LuArrowUpRight, LuGithub } from "react-icons/lu";
 import type { ProjectDetail } from "../types/api";
 import { getProjectBySlug } from "../services/portfolio.api";
+import { setPageSeo } from "../utils/seo";
 import TechnologyIcon from "../components/TechnologyIcon";
 import "../styles/project-details.css";
 
@@ -32,6 +33,7 @@ export default function ProjectDetails() {
 
                 if (active) {
                     setProject(response.project);
+                    setPageSeo({ title: `${response.project.title} | Vibhav Patel`, description: response.project.summary });
                 }
             } catch (err) {
                 console.error(err);

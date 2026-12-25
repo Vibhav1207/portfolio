@@ -7,7 +7,7 @@
     min-height: 100svh;
     padding: 32px 6%;
     background-color: var(--color-ink);
-    background-image: url("../assets/hero-background.png");
+    background-image: url("../assets/hero-background.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -194,7 +194,7 @@
                 rgba(13, 13, 13, 0.90) 35%,
                 rgba(13, 13, 13, 0.55) 65%,
                 transparent 100%),
-            url("../assets/hero-background.png");
+            url("../assets/hero-background.webp");
     }
 
     .hero-content {
@@ -219,7 +219,7 @@
     .hero {
         min-height: max(780px, 100svh);
         padding: 24px 6%;
-        background-image: linear-gradient(180deg, #0d0d0d 0%, rgba(13, 13, 13, 0.95) 35%, rgba(13, 13, 13, 0.65) 55%, transparent 80%), url("../assets/hero-background.png");
+        background-image: linear-gradient(180deg, #0d0d0d 0%, rgba(13, 13, 13, 0.95) 35%, rgba(13, 13, 13, 0.65) 55%, transparent 80%), url("../assets/hero-background.webp");
         background-size: 100% 100%, auto 75%;
         background-position: center, 65% bottom;
     }

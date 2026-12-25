@@ -1,0 +1,17 @@
+# systemd service template for automated Portfolio V2 backups
+# Copy to /etc/systemd/system/portfolio-backup.service
+
+[Unit]
+Description=Portfolio V2 Database and Media Backup
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=portfolio
+Group=portfolio
+ExecStart=/var/www/portfolio/repo/deploy/backup.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=portfolio-backup
+NoNewPrivileges=true
+PrivateTmp=true

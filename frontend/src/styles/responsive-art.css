@@ -8,7 +8,7 @@
                 rgba(13, 12, 10, 0.78) 45px,
                 rgba(13, 12, 10, 0.78) 250px,
                 transparent 400px),
-            url("../assets/toolkit-background.png");
+            url("../assets/toolkit-background.webp");
         background-position: center, center;
         background-size: 100% 100%, cover;
         background-repeat: no-repeat;

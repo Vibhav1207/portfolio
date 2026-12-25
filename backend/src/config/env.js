@@ -14,9 +14,22 @@ function parseNumber(value, fallback) {
   return Number.isFinite(num) && num > 0 ? num : fallback;
 }
 
+const nodeEnv = process.env.NODE_ENV || "development";
+const isProd = nodeEnv === "production";
+const appSecret = process.env.APP_SECRET || "";
+
+// Production security guard: never boot with a missing, short, or placeholder APP_SECRET
+if (isProd) {
+  const lower = appSecret.toLowerCase();
+  if (appSecret.length < 32 || lower.includes("change-this") || lower.includes("dev-only")) {
+    throw new Error("APP_SECRET must be set to a unique random string of at least 32 characters in production.");
+  }
+}
+
 export const env = {
-  nodeEnv: process.env.NODE_ENV || "development",
-  isProd: (process.env.NODE_ENV || "development") === "production",
+  nodeEnv,
+  isProd,
+  host: process.env.HOST || (isProd ? "127.0.0.1" : "0.0.0.0"),
   port: parseNumber(process.env.PORT, 5000),
   trustProxy: parseBoolean(process.env.TRUST_PROXY, false),
 
@@ -27,12 +40,9 @@ export const env = {
 
   sessionCookieName: process.env.SESSION_COOKIE_NAME || "cb_session",
   sessionTtlHours: parseNumber(process.env.SESSION_TTL_HOURS, 24),
-  cookieSecure: parseBoolean(
-    process.env.COOKIE_SECURE,
-    (process.env.NODE_ENV || "development") === "production"
-  ),
+  cookieSecure: parseBoolean(process.env.COOKIE_SECURE, isProd),
   cookieSameSite: process.env.COOKIE_SAME_SITE || "lax",
-  appSecret: process.env.APP_SECRET || "dev-only-change-in-production",
+  appSecret: appSecret || "dev-only-change-in-production",
 
   storageDriver: (process.env.STORAGE_DRIVER || "local").toLowerCase(),
   uploadDir: path.resolve(

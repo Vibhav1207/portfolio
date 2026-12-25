@@ -6,6 +6,7 @@ import { getAdminSession, logoutAdmin } from "../../services/admin.api";
 import { ApiError, setCsrfToken } from "../../services/http";
 import { adminNavigation } from "./admin-navigation";
 import PageLoader from "../../components/PageLoader";
+import { setPageSeo } from "../../utils/seo";
 import "../../styles/admin-layout.css";
 import "../../styles/admin-sidebar.css";
 
@@ -24,6 +25,10 @@ export default function AdminLayout() {
 
     const [loggingOut, setLoggingOut] = useState(false);
     const [logoutError, setLogoutError] = useState("");
+
+    useEffect(() => {
+        setPageSeo({ title: "Admin Dashboard | Vibhav Patel", robots: "noindex, nofollow" });
+    }, []);
 
     useEffect(() => {
         let active = true;

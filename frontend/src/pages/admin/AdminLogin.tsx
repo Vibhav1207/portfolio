@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LuArrowLeft, LuUserRound, LuLockKeyhole, LuEye, LuEyeOff } from "react-icons/lu";
 import { loginAdmin } from "../../services/admin.api";
 import { ApiError } from "../../services/http";
+import { setPageSeo } from "../../utils/seo";
 import "../../styles/admin.css";
 
 export default function AdminLogin() {
@@ -15,6 +16,10 @@ export default function AdminLogin() {
     const [showPassword, setShowPassword] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        setPageSeo({ title: "Admin Login | Vibhav Patel", robots: "noindex, nofollow" });
+    }, []);
 
     async function handleLogin(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();

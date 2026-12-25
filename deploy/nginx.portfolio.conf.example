@@ -1,24 +1,34 @@
-# Example Nginx site configuration for Crimson Blade Portfolio
-# Place at /etc/nginx/sites-available/portfolio and symlink into sites-enabled/
-# Enable HTTPS with: sudo certbot --nginx -d example.com -d www.example.com
+# Production Nginx configuration template for Portfolio V2
+# Copy to /etc/nginx/sites-available/portfolio.
+# Enable with: sudo ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/portfolio
+# Do not enable HTTPS until Certbot issues a certificate for vibhavpatel.site.
 
 server {
     listen 80;
     listen [::]:80;
-    server_name example.com www.example.com;
+    server_name vibhavpatel.site www.vibhavpatel.site;
 
-    # Frontend Vite production build
-    root /var/www/portfolio/frontend/dist;
+    # Active atomic release symlink (managed by deploy/deploy.sh)
+    root /var/www/portfolio/current/frontend/dist;
     index index.html;
 
     client_max_body_size 6M;
+    server_tokens off;
 
-    # Basic security headers
+    # Security headers
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "DENY" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 
-    # Reverse proxy API requests to Express backend
+    # Block hidden files (.env, .git, etc.) while allowing Let's Encrypt ACME challenge
+    location ~ /\.(?!well-known) {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Reverse proxy /api/ to the Express backend on loopback (no caching of API responses)
     location /api/ {
         proxy_pass http://127.0.0.1:5000;
         proxy_http_version 1.1;
@@ -26,23 +36,60 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Connection "";
+
+        add_header Cache-Control "no-store, no-cache, must-revalidate" always;
+        add_header Pragma "no-cache" always;
     }
 
-    # Serve local uploads via backend when STORAGE_DRIVER=local
-    # (Optional: bypass this block when serving media from AWS S3 / CloudFront)
+    # Serve persistent local uploads via Express (preserves Content-Disposition & nosniff headers)
+    # Optional: remove this block when serving media directly from AWS S3.
     location /uploads/ {
+        autoindex off;
         proxy_pass http://127.0.0.1:5000;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+
         expires 7d;
-        add_header Cache-Control "public, max-age=604800";
+        add_header Cache-Control "public, max-age=604800" always;
+        add_header X-Content-Type-Options "nosniff" always;
     }
 
-    # SPA fallback for React Router
+    # Long-term immutable caching for Vite hashed production assets
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    # Avoid long-term caching of index.html so users receive new releases immediately
+    location = /index.html {
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files $uri =404;
+    }
+
+    # SPA fallback for React Router routes (/projects/:slug, /admin/*)
     location / {
         try_files $uri $uri/ /index.html;
     }
 }
+
+# After running:
+#   sudo certbot --nginx -d vibhavpatel.site -d www.vibhavpatel.site
+# Certbot will configure TLS and HTTP -> HTTPS redirects.
+# Once SSL is active, redirect www.vibhavpatel.site -> https://vibhavpatel.site:
+#
+# server {
+#     listen 443 ssl http2;
+#     listen [::]:443 ssl http2;
+#     server_name www.vibhavpatel.site;
+#     ssl_certificate /etc/letsencrypt/live/vibhavpatel.site/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/vibhavpatel.site/privkey.pem;
+#     return 301 https://vibhavpatel.site$request_uri;
+# }
+#
+# And inside the main https://vibhavpatel.site server block, uncomment:
+#   add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

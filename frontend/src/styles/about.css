@@ -5,7 +5,7 @@
 .about {
     position: relative;
     min-height: clamp(400px, 33.33vw, 720px);
-    background: #f2e4ca url("../assets/about-background.png") left center / cover no-repeat;
+    background: #f2e4ca url("../assets/about-background.webp") left center / cover no-repeat;
     color: #17130f;
     overflow: hidden;
 }
@@ -191,7 +191,7 @@
 @media (min-width: 681px) and (max-width: 1100px) {
     .about {
         min-height: clamp(420px, 56.25vw, 620px);
-        background-image: url("../assets/about-tablet.png");
+        background-image: url("../assets/about-tablet.webp");
         background-size: 100% 100%;
         background-position: center;
     }
@@ -235,7 +235,7 @@
         border-color: transparent;
         border-width: 76.7vw 0 20vw;
         border-image-source:
-            url("../assets/about-mobile.png");
+            url("../assets/about-mobile.webp");
         border-image-slice: 46% 0 12% 0 fill;
         border-image-repeat: stretch;
     }

@@ -12,7 +12,7 @@
     content: "";
     position: absolute;
     inset: -7% 0;
-    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    background: #11100e url("../assets/toolkit-background.webp") center / cover no-repeat;
     pointer-events: none;
     z-index: 0;
 }
@@ -64,7 +64,7 @@
     flex-direction: column;
     min-height: clamp(420px, 35vw, 620px);
     padding: 20px;
-    background: #17130f url("../assets/dojo-background.png") center / cover no-repeat;
+    background: #17130f url("../assets/dojo-background.webp") center / cover no-repeat;
     border: 3px solid #a77d53;
     border-radius: 15px;
     overflow: hidden;
@@ -447,7 +447,7 @@
     display: flex;
     flex-direction: column;
     padding: 30px;
-    background: #f2e4ca url("../assets/work-background.png") center / cover no-repeat;
+    background: #f2e4ca url("../assets/work-background.webp") center / cover no-repeat;
     color: #17130f;
     clip-path: polygon(3% 0, 98% 1%, 100% 96%, 96% 100%, 0 99%, 0 4%);
     overflow: hidden;
@@ -501,7 +501,7 @@
     flex: 1;
     min-height: 120px;
     margin-top: 30px;
-    background: url("../assets/project-mountain.png") bottom right / contain no-repeat;
+    background: url("../assets/project-mountain.webp") bottom right / contain no-repeat;
     pointer-events: none;
 }
 

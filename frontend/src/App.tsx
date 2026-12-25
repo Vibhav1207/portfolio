@@ -7,7 +7,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import { adminNavigation } from "./pages/admin/admin-navigation";
 import PageLoader from "./components/PageLoader";
 import FallingLeaves from "./components/FallingLeaves";
-import heroBackground from "./assets/hero-background.png";
+import heroBackground from "./assets/hero-background.webp";
 import "./styles/animations.css";
 
 export type WorkTab =
