@@ -31,3 +31,27 @@ a {
     color: inherit;
     text-decoration: none;
 }
+
+/* ==================== CUSTOM CURSOR (PUBLIC DESKTOP ONLY) ==================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .public-site {
+        cursor: url("/cursor-32.png") 7 1, auto;
+    }
+
+    .public-site a,
+    .public-site button:not(:disabled),
+    .public-site [role="button"]:not([aria-disabled="true"]),
+    .public-site label[for] {
+        cursor: pointer;
+    }
+
+    .public-site input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"]):not(:disabled),
+    .public-site textarea:not(:disabled) {
+        cursor: text;
+    }
+
+    .public-site :disabled {
+        cursor: not-allowed;
+    }
+}

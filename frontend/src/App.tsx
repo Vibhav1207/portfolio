@@ -20,7 +20,7 @@ function AppRoutes() {
     <>
       {!isAdminArea && <FallingLeaves />}
 
-      <div key={routeKey} className={isAdminArea ? "" : "route-reveal"}>
+      <div key={routeKey} className={isAdminArea ? "" : "public-site route-reveal"}>
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectDetails />} />

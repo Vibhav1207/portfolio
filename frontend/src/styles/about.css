@@ -10,6 +10,53 @@
     overflow: hidden;
 }
 
+/* ==================== DESKTOP ENSO CIRCLE ==================== */
+
+.about-enso-anchor {
+    display: none;
+}
+
+@media (min-width: 1025px) {
+    .about-enso-anchor {
+        display: block;
+        position: absolute;
+        left: 15.38%;
+        top: 48.48%;
+        height: 90%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .about-enso {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform-origin: center center;
+        animation: ensoRotate 36s linear infinite;
+        animation-play-state: paused;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .about-enso.is-rotating {
+        animation-play-state: running;
+    }
+}
+
+@keyframes ensoRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-enso {
+        animation: none;
+    }
+}
+
 /* ==============================
    SECTION LAYOUT
 ============================== */

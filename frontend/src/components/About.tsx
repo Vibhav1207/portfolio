@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { PortfolioProfile } from "../types/api";
+import ensoCircle from "../assets/enso-circle.webp";
 import "../styles/about.css";
 
 interface AboutProps {
@@ -7,9 +8,11 @@ interface AboutProps {
 }
 
 export default function About({ profile }: AboutProps) {
+    const sectionRef = useRef<HTMLElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
 
     const [isVisible, setIsVisible] = useState(false);
+    const [inViewport, setInViewport] = useState(false);
 
     const fullName =
         profile?.fullName?.trim() || "Vibhav Patel";
@@ -46,8 +49,24 @@ export default function About({ profile }: AboutProps) {
         return () => observer.disconnect();
     }, []);
 
+    useEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => setInViewport(entry.isIntersecting),
+            { threshold: 0.01 });
+
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <section className="about" id="about">
+        <section ref={sectionRef} className="about" id="about">
+            <div className="about-enso-anchor" aria-hidden="true">
+                <img src={ensoCircle} alt="" className={`about-enso${inViewport ? " is-rotating" : ""}`} decoding="async" />
+            </div>
+
             <div className="about-container">
                 <div className="about-artwork" aria-hidden="true" />
 
