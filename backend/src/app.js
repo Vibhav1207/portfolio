@@ -25,11 +25,7 @@ export function createApp() {
     app.set("trust proxy", 1);
   }
 
-  app.use(
-    helmet({
-      crossOriginResourcePolicy: { policy: "cross-origin" },
-    })
-  );
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin", }, }));
 
   app.use(
     cors({
@@ -37,43 +33,61 @@ export function createApp() {
         if (!origin || env.corsOrigins.includes(origin)) {
           return callback(null, true);
         }
+
         return callback(null, false);
       },
+
       credentials: true,
-    })
-  );
+    }));
 
   app.use(requestLogger);
   app.use(globalRateLimiter);
-  app.use(express.json({ limit: "1mb" }));
-  app.use(express.urlencoded({ extended: false, limit: "1mb" }));
+
+  app.use(express.json({
+    limit: "1mb",
+  }));
+
+  app.use(express.urlencoded({
+    extended: false,
+    limit: "1mb",
+  }));
+
   app.use(cookieParser());
 
-  // Serve only public local uploads when using local storage driver
   if (env.storageDriver === "local") {
     app.use(
       env.uploadPublicPrefix,
+
       express.static(env.uploadDir, {
         dotfiles: "deny",
         index: false,
         maxAge: "7d",
-        setHeaders(res) {
-          res.setHeader("X-Content-Type-Options", "nosniff");
+
+        setHeaders(res, filePath) {
+          res.setHeader(
+            "X-Content-Type-Options",
+            "nosniff");
+
+          if (filePath.toLowerCase().endsWith(".pdf")) {
+            res.setHeader("Content-Type", "application/pdf");
+
+            res.setHeader(
+              "Content-Disposition",
+              'attachment; filename="Vibhav-Patel-Resume.pdf"');
+          }
         },
-      })
-    );
+      }));
   }
 
-  // System & Public APIs
   app.use("/api", healthRoutes);
   app.use("/api", portfolioRoutes);
+
   app.use("/api/projects", projectRoutes);
   app.use("/api/technologies", technologyRoutes);
   app.use("/api/certificates", certificateRoutes);
   app.use("/api/comments", commentRoutes);
   app.use("/api/contact", contactRoutes);
 
-  // Auth & Admin APIs
   app.use("/api/auth", authRoutes);
   app.use("/api/admin", adminRoutes);
 
@@ -84,4 +98,5 @@ export function createApp() {
 }
 
 const app = createApp();
+
 export default app;

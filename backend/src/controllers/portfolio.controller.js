@@ -5,9 +5,7 @@ export async function getProfile(_req, res, next) {
   try {
     const [profileResult, linksResult] = await Promise.all([
       pool.query("SELECT * FROM portfolio_profile WHERE id = 1"),
-      pool.query(
-        "SELECT * FROM social_links WHERE profile_id = 1 ORDER BY display_order ASC, id ASC"
-      ),
+      pool.query("SELECT * FROM social_links WHERE profile_id = 1 ORDER BY display_order ASC, id ASC"),
     ]);
 
     const profile = profileResult.rows[0] || {
@@ -47,9 +45,7 @@ export async function getStats(_req, res, next) {
         (SELECT COALESCE(SUM(likes_count), 0)::int FROM comments WHERE status = 'approved') AS total_comment_likes
     `);
 
-    return res.status(200).json({
-      stats: toCamelCase(result.rows[0]),
-    });
+    return res.status(200).json({ stats: toCamelCase(result.rows[0]) });
   } catch (error) {
     return next(error);
   }

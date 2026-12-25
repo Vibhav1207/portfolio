@@ -1,0 +1,240 @@
+.comments-upload:not(:disabled) {
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.comments-upload:not(:disabled):hover {
+    background: rgba(187, 45, 27, 0.06);
+    border-color: #bb2d1b;
+}
+
+.comment-selected-image {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1px solid #a18b70;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.comment-selected-image>svg {
+    flex-shrink: 0;
+}
+
+.comment-selected-image span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comment-selected-image button {
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: #bb2d1b;
+    cursor: pointer;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid rgba(136, 109, 77, 0.35);
+    border-radius: 8px;
+    background: rgba(129, 100, 66, 0.07);
+}
+
+.comment-card--pinned {
+    border-color: #b58a45;
+    background-color: rgba(195, 150, 68, 0.12);
+}
+
+.comment-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #77624b;
+    color: #f2e4ca;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.comment-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 6px;
+}
+
+.comment-header strong {
+    font-size: 15px;
+    color: #17130f;
+}
+
+.comment-role {
+    display: block;
+    color: #77624b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.comment-body p {
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-pinned {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #d8a65c;
+    color: #382512;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.comment-pinned svg {
+    width: 11px;
+    height: 11px;
+}
+
+.comment-image {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+.comment-like {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: #675849;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.comment-like svg {
+    width: 18px;
+    height: 18px;
+}
+
+.comment-like:not(:disabled):hover {
+    color: #bb2d1b;
+    transform: scale(1.1);
+}
+
+.comment-like--liked {
+    color: #bb2d1b;
+}
+
+.comment-like--liked svg {
+    fill: #bb2d1b;
+}
+
+.comment-like:disabled {
+    cursor: default;
+}
+
+.comments-load-more {
+    align-self: center;
+    padding: 10px 22px;
+    margin-top: 10px;
+    border: 1px solid #a18b70;
+    border-radius: 7px;
+    background: transparent;
+    color: #17130f;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.comments-load-more:not(:disabled):hover {
+    background: #17130f;
+    color: #f2e4ca;
+}
+
+.comments-load-more:disabled {
+    cursor: wait;
+}
+
+.comments-list-error {
+    color: #a32117;
+    font-size: 14px;
+}
+
+.comment-like:focus-visible,
+.comments-load-more:focus-visible,
+.comment-selected-image button:focus-visible {
+    outline: 2px solid #bb2d1b;
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .comment-card {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .comment-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .comment-header strong {
+        font-size: 14px;
+    }
+
+    .comment-body p {
+        font-size: 13px;
+    }
+
+    .comment-like svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comment-like,
+    .comments-upload,
+    .comments-load-more {
+        transition: none;
+    }
+}

@@ -6,11 +6,6 @@ import { createContactSchema } from "../validators/schemas.js";
 
 const router = express.Router();
 
-router.post(
-  "/",
-  publicWriteRateLimiter,
-  validate(createContactSchema, "body"),
-  submitContact
-);
+router.post("/", publicWriteRateLimiter, validate(createContactSchema, "body"), submitContact);
 
 export default router;

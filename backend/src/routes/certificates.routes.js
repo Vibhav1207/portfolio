@@ -1,8 +1,5 @@
 import express from "express";
-import {
-  getCertificateById,
-  listCertificates,
-} from "../controllers/certificates.controller.js";
+import { getCertificateById, listCertificates } from "../controllers/certificates.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { idParamSchema } from "../validators/schemas.js";
 

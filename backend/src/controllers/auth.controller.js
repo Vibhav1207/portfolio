@@ -1,12 +1,6 @@
 import { pool } from "../config/db.js";
 import { env } from "../config/env.js";
-import {
-  createSession,
-  getClearSessionCookieOptions,
-  getSessionCookieOptions,
-  pruneExpiredSessions,
-  revokeSessionByToken,
-} from "../services/auth.service.js";
+import { createSession, getClearSessionCookieOptions, getSessionCookieOptions, pruneExpiredSessions, revokeSessionByToken } from "../services/auth.service.js";
 import { AppError } from "../utils/AppError.js";
 import { verifyPassword } from "../utils/crypto.js";
 
@@ -19,8 +13,7 @@ export async function login(req, res, next) {
        FROM admin_users
        WHERE (LOWER(email) = LOWER($1) OR LOWER(username) = LOWER($1))
        LIMIT 1`,
-      [identifier]
-    );
+      [identifier]);
 
     const user = result.rows[0];
     if (!user || !user.is_active) {
@@ -34,8 +27,7 @@ export async function login(req, res, next) {
 
     await pool.query(
       "UPDATE admin_users SET last_login_at = CURRENT_TIMESTAMP WHERE id = $1",
-      [user.id]
-    );
+      [user.id]);
 
     pruneExpiredSessions().catch(() => {});
 
@@ -76,8 +68,6 @@ export function getSession(req, res) {
     admin: req.admin,
     csrfToken: req.session.csrfToken,
     expiresAt:
-      req.session.expiresAt instanceof Date
-        ? req.session.expiresAt.toISOString()
-        : req.session.expiresAt,
+      req.session.expiresAt instanceof Date ? req.session.expiresAt.toISOString() : req.session.expiresAt,
   });
 }

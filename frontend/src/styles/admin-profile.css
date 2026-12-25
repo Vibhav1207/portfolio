@@ -1,0 +1,154 @@
+.admin-profile {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-resume-current {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #675744;
+    border-radius: 8px;
+    background: #211c17;
+    color: #f2e4ca;
+}
+
+.admin-resume-current>svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: #d46148;
+}
+
+.admin-resume-current>div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.admin-resume-current strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.admin-resume-current span {
+    font-size: 12px;
+    color: #a0c6a5;
+}
+
+.admin-resume-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #675744;
+    border-radius: 7px;
+    color: #f2e4ca;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.admin-resume-download svg {
+    width: 16px;
+    height: 16px;
+}
+
+.admin-resume-download:hover {
+    background: #bb2d1b;
+    border-color: #bb2d1b;
+}
+
+.admin-resume-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.admin-resume-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.admin-profile .admin-image-upload strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.admin-resume-success {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid #45694e;
+    border-radius: 7px;
+    background: #1c3023;
+    color: #a0c6a5;
+    font-size: 14px;
+}
+
+.admin-resume-success svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.admin-resume-divider {
+    height: 1px;
+    background: #45392f;
+    margin: 24px 0;
+}
+
+.admin-resume-hint {
+    color: #aa9b85;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.admin-profile button:focus-visible,
+.admin-resume-download:focus-visible {
+    outline: 2px solid #c8a77d;
+    outline-offset: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .admin-resume-current {
+        padding: 16px;
+    }
+
+    .admin-resume-download {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .admin-resume-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-resume-actions button {
+        justify-content: center;
+        min-height: 44px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-resume-download {
+        transition: none;
+    }
+}

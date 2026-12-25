@@ -17,8 +17,7 @@ async function main() {
   if (!username || !email || !password) {
     if (!input.isTTY) {
       console.error(
-        "Missing credentials. Set ADMIN_USERNAME, ADMIN_EMAIL, and ADMIN_PASSWORD environment variables, or run interactively in a TTY."
-      );
+        "Missing credentials. Set ADMIN_USERNAME, ADMIN_EMAIL, and ADMIN_PASSWORD environment variables, or run interactively in a TTY.");
       process.exit(1);
     }
 
@@ -51,8 +50,7 @@ async function main() {
      VALUES ($1, $2, $3, $4, 'admin', TRUE)
      ON CONFLICT (email) DO NOTHING
      RETURNING id, username, email, display_name, role`,
-    [username, email, passwordHash, finalDisplayName]
-  );
+    [username, email, passwordHash, finalDisplayName]);
 
   if (result.rows.length === 0) {
     console.log(`Admin user with email "${email}" already exists. No changes made.`);

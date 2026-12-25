@@ -1,0 +1,208 @@
+.admin-inbox {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-inbox-card.is-unread {
+    border-left: 3px solid #bb2d1b;
+}
+
+.admin-inbox-email {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-wrap: anywhere;
+}
+
+.admin-inbox-email svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.admin-inbox-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    border: 1px solid #675744;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.admin-inbox-status.unread {
+    background: #351d19;
+    border-color: #843a2d;
+    color: #e88a75;
+}
+
+.admin-inbox-status.read {
+    background: #252b32;
+    border-color: #52677b;
+    color: #a9bed0;
+}
+
+.admin-inbox-status.replied {
+    background: #1c3023;
+    border-color: #45694e;
+    color: #a0c6a5;
+}
+
+.admin-inbox-status.archived {
+    background: #29251f;
+    border-color: #675744;
+    color: #b9a991;
+}
+
+.admin-inbox-body {
+    margin: 24px 0;
+    padding: 20px;
+    background: #13110f;
+    border: 1px solid #362d24;
+    border-radius: 8px;
+}
+
+.admin-inbox-body h2 {
+    margin: 0 0 14px;
+    color: #f2e4ca;
+    font-size: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-inbox-body p {
+    margin: 0;
+    color: #d6c9b2;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-inbox-body p.admin-inbox-unavailable {
+    color: #aa9b85;
+    font-style: italic;
+}
+
+.admin-inbox-status-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b9a991;
+    font-size: 13px;
+}
+
+.admin-inbox-status-control select {
+    min-width: 130px;
+    min-height: 38px;
+    padding: 8px 12px;
+    background: #211c17;
+    border: 1px solid #675744;
+    border-radius: 7px;
+    color: #f2e4ca;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+}
+
+.admin-inbox-status-control select:hover {
+    border-color: #bb2d1b;
+}
+
+.admin-inbox-status-control select:focus-visible {
+    outline: 2px solid #c8a77d;
+    outline-offset: 3px;
+}
+
+.admin-inbox-status-control select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-inbox-status-control option {
+    background: #191612;
+    color: #f2e4ca;
+}
+
+.admin-inbox-reply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 10px 16px;
+    border: 1px solid #bb2d1b;
+    border-radius: 7px;
+    background: #bb2d1b;
+    color: #f2e4ca;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.admin-inbox-reply svg {
+    width: 16px;
+    height: 16px;
+}
+
+.admin-inbox-reply:hover {
+    background: #922216;
+    transform: translateY(-2px);
+}
+
+.admin-inbox-reply:active {
+    transform: scale(0.97);
+}
+
+.admin-inbox-reply:focus-visible {
+    outline: 2px solid #c8a77d;
+    outline-offset: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .admin-inbox-body {
+        padding: 16px;
+        margin: 18px 0;
+    }
+
+    .admin-inbox-body h2 {
+        font-size: 17px;
+    }
+
+    .admin-inbox-body p {
+        font-size: 14px;
+    }
+
+    .admin-inbox-status-control {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .admin-inbox-status-control select {
+        flex: 1;
+        max-width: 200px;
+        min-height: 44px;
+    }
+
+    .admin-inbox-reply {
+        flex: 1;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-inbox-reply,
+    .admin-inbox-status-control select {
+        transition: none;
+    }
+
+    .admin-inbox-reply:hover {
+        transform: none;
+    }
+}

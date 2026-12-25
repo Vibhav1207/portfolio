@@ -1,0 +1,631 @@
+.dojo {
+    position: relative;
+    z-index: 1;
+    padding: 70px 0 85px;
+    background: #11100e;
+    color: #f2e4ca;
+    overflow: hidden;
+}
+
+/* Crop baked-in tan edges of toolkit-background.png cleanly at all widths */
+.dojo::before {
+    content: "";
+    position: absolute;
+    inset: -7% 0;
+    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dojo::after {
+    display: none;
+}
+
+.dojo-container {
+    position: relative;
+    z-index: 1;
+    width: 88%;
+    max-width: 1900px;
+    margin: 0 auto;
+}
+
+.dojo-heading {
+    margin-bottom: 32px;
+}
+
+.dojo-heading h2 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(40px, 4.5vw, 76px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.dojo-heading h2 span {
+    color: #c03927;
+}
+
+.dojo-heading p {
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.dojo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 26px;
+}
+
+.dojo-arena {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(420px, 35vw, 620px);
+    padding: 20px;
+    background: #17130f url("../assets/dojo-background.png") center / cover no-repeat;
+    border: 3px solid #a77d53;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.dojo-arena::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(15, 10, 6, 0.5), transparent 35%, transparent 65%, rgba(15, 10, 6, 0.75));
+    pointer-events: none;
+}
+
+.dojo-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dojo-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(15, 12, 9, 0.9);
+    border: 1px solid #ad7043;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dojo-counter strong {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dojo-counter svg {
+    color: #d6a457;
+}
+
+.dojo-game-title {
+    position: relative;
+    isolation: isolate;
+    padding: 13px 35px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(22px, 2vw, 34px);
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.dojo-game-title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #8e291c;
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+}
+
+.dojo-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.dojo-timer--urgent {
+    color: #ff9b72;
+}
+
+.dojo-playfield {
+    position: relative;
+    flex: 1;
+    min-height: 230px;
+    margin: 10px 0;
+}
+
+.dojo-ember {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: clamp(48px, 4vw, 70px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 3px solid #ef9a42;
+    border-radius: 50%;
+    background: radial-gradient(circle, #532316 10%, #812a14 65%, #c94b20 100%);
+    color: #fff0d7;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 26px;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(222, 91, 24, 0.28);
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.dojo-ember::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px dashed #e18537;
+    border-radius: 49% 46% 48% 45%;
+    animation: emberRing 3s linear infinite;
+    pointer-events: none;
+}
+
+.dojo-ember--preview {
+    animation: emberBreath 2.5s ease-in-out infinite;
+}
+
+.dojo-ember--active {
+    cursor: pointer;
+    animation: emberLifetime 4s linear forwards;
+}
+
+.dojo-ember:focus-visible {
+    outline: 2px solid #f2e4ca;
+    outline-offset: 7px;
+}
+
+@keyframes emberRing {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes emberBreath {
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+@keyframes emberLifetime {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+    6% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.25;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+}
+
+.dojo-hit-effect {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.dojo-slash {
+    position: absolute;
+    width: 130px;
+    height: 14px;
+    left: -65px;
+    top: -7px;
+    background: linear-gradient(90deg, transparent, #f28b32, #fff0ce, #e15924, transparent);
+    clip-path: polygon(0 50%, 35% 20%, 100% 0, 70% 60%, 15% 100%);
+    animation: katanaSlash 0.35s ease-out forwards;
+}
+
+@keyframes katanaSlash {
+    0% {
+        opacity: 0;
+        transform: rotate(-40deg) scaleX(0.15);
+    }
+    25% {
+        opacity: 1;
+        transform: rotate(-40deg) scaleX(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(-40deg) scaleX(1.6);
+    }
+}
+
+.dojo-spark {
+    position: absolute;
+    width: 5px;
+    height: 9px;
+    background: #f3a34b;
+    clip-path: polygon(50% 0, 100% 40%, 50% 100%, 0 60%);
+    animation: emberScatter 0.55s ease-out forwards;
+}
+
+.dojo-spark:nth-child(2) {
+    --dx: -45px;
+    --dy: -35px;
+}
+
+.dojo-spark:nth-child(3) {
+    --dx: 42px;
+    --dy: -40px;
+}
+
+.dojo-spark:nth-child(4) {
+    --dx: 55px;
+    --dy: 12px;
+}
+
+.dojo-spark:nth-child(5) {
+    --dx: -48px;
+    --dy: 28px;
+}
+
+.dojo-spark:nth-child(6) {
+    --dx: 10px;
+    --dy: -55px;
+}
+
+.dojo-spark:nth-child(7) {
+    --dx: 22px;
+    --dy: 44px;
+}
+
+@keyframes emberScatter {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0);
+    }
+    to {
+        opacity: 0;
+        transform:
+            translate(var(--dx), var(--dy)) rotate(100deg) scale(0.25);
+    }
+}
+
+.dojo-hit-points {
+    position: absolute;
+    color: #ffe2a1;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: dojoPoints 0.65s ease-out forwards;
+}
+
+@keyframes dojoPoints {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -15px);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -70px);
+    }
+}
+
+.dojo-result {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 25px 35px;
+    width: max-content;
+    max-width: 95%;
+    color: #f2e4ca;
+    text-align: center;
+    background: rgba(17, 12, 8, 0.94);
+    border: 1px solid #a77d53;
+    border-radius: 10px;
+    animation: dojoResult 0.45s ease-out both;
+}
+
+.dojo-result svg {
+    width: 35px;
+    height: 35px;
+    color: #d6a457;
+}
+
+.dojo-result h3 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-style: italic;
+}
+
+.dojo-result span {
+    font-size: 13px;
+}
+
+.dojo-result strong {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 50px;
+    color: #e9ad5f;
+}
+
+@keyframes dojoResult {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -42%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.dojo-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 84px;
+    gap: 10px;
+}
+
+.dojo-start {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: none;
+    background: transparent;
+    color: #f2e4ca;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.dojo-start::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #bb2d1b;
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+    transition: background-color 0.25s ease;
+}
+
+.dojo-start:hover {
+    transform: translateY(-3px);
+}
+
+.dojo-start:hover::before {
+    background-color: #8c2015;
+}
+
+.dojo-start:active {
+    transform: scale(0.96);
+}
+
+.dojo-start:focus-visible {
+    outline: 2px solid #f2e4ca;
+    outline-offset: 5px;
+}
+
+.dojo-controls p {
+    font-size: 13px;
+    text-align: center;
+}
+
+.dojo-instructions {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background: #f2e4ca url("../assets/work-background.png") center / cover no-repeat;
+    color: #17130f;
+    clip-path: polygon(3% 0, 98% 1%, 100% 96%, 96% 100%, 0 99%, 0 4%);
+    overflow: hidden;
+}
+
+.dojo-instructions h3 {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    padding: 10px 24px;
+    margin-bottom: 28px;
+    color: #f2e4ca;
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: clamp(23px, 2vw, 34px);
+}
+
+.dojo-instructions h3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #bb2d1b;
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+}
+
+.dojo-instructions ul {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.dojo-instructions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.dojo-instructions li svg {
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    color: #bb2d1b;
+}
+
+.dojo-instruction-art {
+    flex: 1;
+    min-height: 120px;
+    margin-top: 30px;
+    background: url("../assets/project-mountain.png") bottom right / contain no-repeat;
+    pointer-events: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .dojo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dojo-instructions {
+        min-height: 260px;
+    }
+
+    .dojo-instructions ul {
+        max-width: 65%;
+    }
+
+    .dojo-instruction-art {
+        position: absolute;
+        right: 20px;
+        bottom: 10px;
+        width: 35%;
+        height: 70%;
+        z-index: -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .dojo {
+        padding: 45px 0 60px;
+    }
+
+    .dojo-container {
+        width: 90%;
+    }
+
+    .dojo-arena {
+        min-height: 400px;
+        padding: 10px;
+        border-width: 2px;
+        border-radius: 10px;
+    }
+
+    .dojo-hud {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .dojo-game-title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
+        padding: 8px 24px;
+    }
+
+    .dojo-counter {
+        grid-row: 2;
+        gap: 7px;
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .dojo-counter strong {
+        font-size: 16px;
+    }
+
+    .dojo-playfield {
+        min-height: 220px;
+    }
+
+    .dojo-ember {
+        width: 48px;
+        font-size: 21px;
+    }
+
+    .dojo-result {
+        padding: 18px 20px;
+    }
+
+    .dojo-result strong {
+        font-size: 40px;
+    }
+
+    .dojo-instructions {
+        padding: 24px 20px;
+    }
+
+    .dojo-instructions ul {
+        max-width: 100%;
+    }
+
+    .dojo-instruction-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 100px;
+        min-height: 100px;
+        opacity: 0.75;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .dojo-ember,
+    .dojo-ember::before {
+        animation: none;
+    }
+
+    .dojo-hit-effect {
+        display: none;
+    }
+
+    .dojo-result {
+        animation: none;
+        transform: translate(-50%, -50%);
+    }
+
+    .dojo-start,
+    .dojo-start::before {
+        transition: none;
+    }
+}

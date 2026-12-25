@@ -1,0 +1,233 @@
+.admin-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    border: none;
+    background: transparent;
+    color: #bcae96;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-form-back:hover {
+    color: #f2e4ca;
+}
+
+.admin-project-form fieldset {
+    border: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-form-section {
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #191612;
+    border: 1px solid #554737;
+    border-radius: 10px;
+}
+
+.admin-form-section h2 {
+    margin-bottom: 22px;
+    color: #f2e4ca;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #d6c8b0;
+    font-size: 14px;
+}
+
+.admin-form-field--full {
+    grid-column: 1 / -1;
+}
+
+.admin-form-field input,
+.admin-form-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #60503d;
+    border-radius: 6px;
+    background: #11100e;
+    color: #f2e4ca;
+    font: inherit;
+    outline: none;
+}
+
+.admin-form-field textarea {
+    resize: vertical;
+    line-height: 1.65;
+}
+
+.admin-form-field input:focus,
+.admin-form-field textarea:focus {
+    border-color: #bb2d1b;
+    outline: 1px solid #bb2d1b;
+}
+
+.admin-form-field input::placeholder,
+.admin-form-field textarea::placeholder {
+    color: #887963;
+}
+
+.admin-technology-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-technology-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid #60503d;
+    border-radius: 7px;
+    background: #211b15;
+    font-size: 13px;
+    color: #d6c8b0;
+    cursor: pointer;
+}
+
+.admin-technology-option.is-selected {
+    border-color: #bb2d1b;
+    background: rgba(187, 45, 27, 0.12);
+    color: #f2b19f;
+}
+
+.admin-form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.admin-technology-option input,
+.admin-form-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #bb2d1b;
+}
+
+.admin-image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    gap: 12px;
+    padding: 22px;
+    background: #11100e;
+    border: 1px dashed #947754;
+    border-radius: 8px;
+    color: #d6c8b0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.admin-image-upload>svg {
+    width: 32px;
+    height: 32px;
+    color: #b08a5d;
+}
+
+.admin-image-upload>span {
+    color: #a99a84;
+    font-size: 12px;
+}
+
+.admin-image-upload input {
+    max-width: 100%;
+    font: inherit;
+    font-size: 12px;
+}
+
+.admin-image-upload input::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 12px;
+    border: 1px solid #65513b;
+    border-radius: 5px;
+    background: #33281c;
+    color: #f2e4ca;
+    cursor: pointer;
+}
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-form-cancel {
+    padding: 12px 24px;
+    border: 1px solid #65513b;
+    border-radius: 7px;
+    background: transparent;
+    color: #f2e4ca;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-form-cancel:hover {
+    background: #33281c;
+}
+
+.admin-form-actions button:disabled,
+.admin-form-back:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-form-error {
+    padding: 15px;
+    border: 1px solid #bb2d1b;
+    border-radius: 7px;
+    background: rgba(187, 45, 27, 0.12);
+    font-size: 14px;
+    color: #f2b19f;
+}
+
+.admin-project-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-section {
+        padding: 20px 15px;
+    }
+
+    .admin-form-actions {
+        justify-content: stretch;
+    }
+
+    .admin-form-actions button {
+        flex: 1;
+    }
+}

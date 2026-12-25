@@ -1,0 +1,216 @@
+.admin-login-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 90px 20px 50px;
+    background: #11100e url("../assets/toolkit-background.png") center / cover no-repeat;
+    color: #f2e4ca;
+}
+
+.admin-back-link {
+    position: absolute;
+    top: 35px;
+    left: 6%;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f2e4ca;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.25s ease;
+}
+
+.admin-back-link:hover {
+    color: #df654b;
+}
+
+.admin-login-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    padding: 42px;
+    background: #f2e4ca url("../assets/work-background.png") center / cover no-repeat;
+    color: #17130f;
+    border: 1px solid #ac9270;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.admin-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.admin-brand-logo {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 42px;
+    font-weight: 700;
+    font-style: italic;
+    color: #bb2d1b;
+}
+
+.admin-login-heading {
+    margin-bottom: 30px;
+}
+
+.admin-login-heading h1 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(34px, 4vw, 48px);
+    font-style: italic;
+    line-height: 1.15;
+}
+
+.admin-login-heading h1 span {
+    color: #bb2d1b;
+}
+
+.admin-login-heading p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #675849;
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-login-form label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-input {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 14px;
+    border: 1px solid #ad9678;
+    border-radius: 7px;
+    background: rgba(255, 249, 232, 0.35);
+    margin-bottom: 8px;
+}
+
+.admin-input>svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #675849;
+}
+
+.admin-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    color: #17130f;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-input input::placeholder {
+    color: #88745d;
+}
+
+.admin-input:focus-within {
+    border-color: #bb2d1b;
+    outline: 1px solid #bb2d1b;
+}
+
+.admin-password-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #675849;
+    cursor: pointer;
+}
+
+.admin-password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.admin-login-submit {
+    position: relative;
+    isolation: isolate;
+    margin-top: 12px;
+    padding: 15px 25px;
+    border: none;
+    background: transparent;
+    color: #f2e4ca;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.admin-login-submit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #bb2d1b;
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+    transition: background-color 0.25s ease;
+}
+
+.admin-login-submit:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.admin-login-submit:not(:disabled):hover::before {
+    background-color: #8c2015;
+}
+
+.admin-login-submit:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.admin-login-error {
+    padding: 10px 12px;
+    border: 1px solid rgba(187, 45, 27, 0.3);
+    border-radius: 6px;
+    background: rgba(187, 45, 27, 0.07);
+    color: #99261a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .admin-login-page {
+        padding: 80px 18px 35px;
+    }
+
+    .admin-login-card {
+        padding: 30px 22px;
+    }
+
+    .admin-back-link {
+        top: 25px;
+        left: 20px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-login-submit,
+    .admin-login-submit::before,
+    .admin-back-link {
+        transition: none;
+    }
+}

@@ -6,14 +6,24 @@
     position: relative;
     min-height: 100svh;
     padding: 32px 6%;
-
     background-color: var(--color-ink);
     background-image: url("../assets/hero-background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    background: linear-gradient(to bottom, transparent, #18140f);
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* ==============================
@@ -72,20 +82,8 @@
     width: min(260px, 65%);
     height: 9px;
     margin-top: 15px;
-
     background: var(--color-flame);
-
-    clip-path: polygon(0% 70%,
-            8% 44%,
-            22% 14%,
-            48% 6%,
-            75% 18%,
-            100% 4%,
-            90% 36%,
-            70% 43%,
-            42% 59%,
-            18% 91%,
-            0% 100%);
+    clip-path: polygon(0% 70%, 8% 44%, 22% 14%, 48% 6%, 75% 18%, 100% 4%, 90% 36%, 70% 43%, 42% 59%, 18% 91%, 0% 100%);
 }
 
 .hero-content p {
@@ -114,28 +112,20 @@
 
 .hero-button {
     position: relative;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     min-height: 48px;
     padding: 12px 24px;
-
     white-space: nowrap;
     flex-shrink: 0;
-
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 600;
-
     color: var(--color-parchment);
     text-decoration: none;
-
-    transition: transform 0.25s ease,
-        background-color 0.25s ease,
-        border-color 0.25s ease;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* ==============================
@@ -151,17 +141,10 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-
-    background: linear-gradient(110deg,
-            #a92316,
-            #c83c25,
-            #8f2117);
-
+    background: linear-gradient(110deg, #a92316, #c83c25, #8f2117);
     background-size: 200% 100%;
     background-position: left center;
-
     mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-
     transition: background-position 0.35s ease;
 }
 
@@ -236,15 +219,7 @@
     .hero {
         min-height: max(780px, 100svh);
         padding: 24px 6%;
-
-        background-image:
-            linear-gradient(180deg,
-                #0d0d0d 0%,
-                rgba(13, 13, 13, 0.95) 35%,
-                rgba(13, 13, 13, 0.65) 55%,
-                transparent 80%),
-            url("../assets/hero-background.png");
-
+        background-image: linear-gradient(180deg, #0d0d0d 0%, rgba(13, 13, 13, 0.95) 35%, rgba(13, 13, 13, 0.65) 55%, transparent 80%), url("../assets/hero-background.png");
         background-size: 100% 100%, auto 75%;
         background-position: center, 65% bottom;
     }
@@ -285,7 +260,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .hero-button,
     .hero-button--primary::before {
         transition: none;
@@ -301,7 +275,6 @@
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -325,7 +298,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .hero-brand,
     .hero-content h1,
     .hero-content p,
@@ -334,90 +306,8 @@
     }
 }
 
-/* ==============================
-   Mapple leaves ka part
-============================== */
-
-.hero-leaves {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-}
-
 .hero-brand,
 .hero-content {
     position: relative;
     z-index: 2;
-}
-
-.hero-leaf {
-    position: absolute;
-    top: -60px;
-    width: 45px;
-    height: 45px;
-
-    object-fit: contain;
-    display: block;
-    opacity: 0.9;
-
-    pointer-events: none;
-    animation: leaf-fall 14s linear infinite;
-}
-
-.hero-leaf:nth-child(1) {
-    left: 12%;
-    animation-delay: -2s;
-}
-
-.hero-leaf:nth-child(2) {
-    left: 35%;
-    animation-delay: -8s;
-}
-
-.hero-leaf:nth-child(3) {
-    left: 52%;
-    animation-delay: -4s;
-}
-
-.hero-leaf:nth-child(4) {
-    left: 70%;
-    animation-delay: -10s;
-}
-
-.hero-leaf:nth-child(5) {
-    left: 85%;
-    animation-delay: -6s;
-}
-
-.hero-leaf:nth-child(6) {
-    left: 95%;
-    animation-delay: -12s;
-}
-
-@keyframes leaf-fall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.7;
-    }
-
-    90% {
-        opacity: 0.7;
-    }
-
-    100% {
-        transform: translate(-120px, calc(100svh + 100px)) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-leaves {
-        display: none;
-    }
 }

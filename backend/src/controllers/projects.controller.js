@@ -11,8 +11,7 @@ export async function listProjects(req, res, next) {
     if (search) {
       params.push(`%${search}%`);
       conditions.push(
-        `(p.title ILIKE $${params.length} OR p.summary ILIKE $${params.length} OR p.description ILIKE $${params.length})`
-      );
+        `(p.title ILIKE $${params.length} OR p.summary ILIKE $${params.length} OR p.description ILIKE $${params.length})`);
     }
 
     if (featured !== undefined) {
@@ -34,8 +33,7 @@ export async function listProjects(req, res, next) {
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
     const countResult = await pool.query(
       `SELECT COUNT(*)::int AS total FROM projects p ${whereClause}`,
-      params
-    );
+      params);
     const total = countResult.rows[0].total;
 
     const offset = (page - 1) * limit;
@@ -65,8 +63,7 @@ export async function listProjects(req, res, next) {
        ${whereClause}
        ORDER BY p.featured DESC, p.display_order ASC, p.id ASC
        LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
-      listParams
-    );
+      listParams);
 
     return res.status(200).json({
       projects: toCamelCase(result.rows),
@@ -87,8 +84,7 @@ export async function getProjectBySlug(req, res, next) {
     const { slug } = req.params;
     const projectResult = await pool.query(
       "SELECT * FROM projects WHERE slug = $1",
-      [slug]
-    );
+      [slug]);
 
     if (projectResult.rows.length === 0) {
       return next(new AppError(404, "Project not found", "PROJECT_NOT_FOUND"));

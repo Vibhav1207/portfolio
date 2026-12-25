@@ -10,8 +10,7 @@ export async function submitContact(req, res, next) {
       `INSERT INTO contact_messages (name, email, subject, message)
        VALUES ($1, $2, $3, $4)
        RETURNING id, name, email, subject, status, created_at`,
-      [name, email, subject, message]
-    );
+      [name, email, subject, message]);
 
     const saved = result.rows[0];
     const mailResult = await sendContactNotification({
@@ -24,8 +23,7 @@ export async function submitContact(req, res, next) {
     if (mailResult.sent) {
       await pool.query(
         "UPDATE contact_messages SET notification_sent = TRUE WHERE id = $1",
-        [saved.id]
-      );
+        [saved.id]);
     }
 
     return res.status(201).json({

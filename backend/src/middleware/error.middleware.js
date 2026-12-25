@@ -5,7 +5,6 @@ export function notFoundHandler(req, res, next) {
 }
 
 export function errorHandler(err, req, res, _next) {
-  // Handle malformed JSON bodies
   if (err?.type === "entity.parse.failed") {
     return res.status(400).json({
       error: {
@@ -15,7 +14,6 @@ export function errorHandler(err, req, res, _next) {
     });
   }
 
-  // Handle Multer upload errors
   if (err?.code === "LIMIT_FILE_SIZE") {
     return res.status(413).json({
       error: {
@@ -34,7 +32,6 @@ export function errorHandler(err, req, res, _next) {
     });
   }
 
-  // Handle known PostgreSQL error codes without leaking SQL details
   if (err?.code === "23505") {
     return res.status(409).json({
       error: {

@@ -1,0 +1,128 @@
+.admin-delete-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #843a2d;
+    border-radius: 7px;
+    background: transparent;
+    color: #e8745c;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.admin-delete-trigger svg {
+    width: 17px;
+    height: 17px;
+}
+
+.admin-delete-trigger:hover {
+    background: #bb2d1b;
+    color: #f2e4ca;
+}
+
+.admin-confirm-dialog {
+    position: fixed;
+    inset: 0;
+    width: 90%;
+    max-width: 440px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid #927555;
+    border-radius: 12px;
+    background: #191612;
+    color: #f2e4ca;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.admin-confirm-dialog[open] {
+    animation: adminDialogReveal 0.25s ease-out;
+}
+
+.admin-confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+/* WARNING ICON */
+
+.admin-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border: 1px solid #8d3f2b;
+    border-radius: 50%;
+    background: rgba(187, 45, 27, 0.12);
+    color: #e8745c;
+}
+
+.admin-confirm-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.admin-confirm-dialog h2 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 32px;
+    font-style: italic;
+    margin-bottom: 18px;
+}
+
+.admin-confirm-dialog p {
+    color: #c9bca5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.admin-confirm-dialog p strong {
+    color: #f2e4ca;
+}
+
+.admin-confirm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-confirm-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@keyframes adminDialogReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-confirm-dialog {
+        padding: 25px 20px;
+    }
+
+    .admin-confirm-actions button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-confirm-dialog[open] {
+        animation: none;
+    }
+
+    .admin-delete-trigger {
+        transition: none;
+    }
+}

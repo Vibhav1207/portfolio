@@ -24,9 +24,7 @@ export function getReady(): Promise<ReadyResponse> {
   return apiRequest('/ready');
 }
 
-export function getProjects(
-  params: ListProjectsParams = {}
-): Promise<{ projects: Project[]; pagination: Pagination }> {
+export function getProjects(params: ListProjectsParams = {}): Promise<{ projects: Project[]; pagination: Pagination }> {
   const qs = buildQueryString({
     search: params.search,
     technology: params.technology,
@@ -41,9 +39,7 @@ export function getProjectBySlug(slug: string): Promise<{ project: ProjectDetail
   return apiRequest(`/projects/${encodeURIComponent(slug)}`);
 }
 
-export function getTechnologies(
-  params: ListTechnologiesParams = {}
-): Promise<{ technologies: Technology[] }> {
+export function getTechnologies(params: ListTechnologiesParams = {}): Promise<{ technologies: Technology[] }> {
   const qs = buildQueryString({
     category: params.category,
     search: params.search,
@@ -76,12 +72,7 @@ export function getComments(params: { page?: number; limit?: number } = {}): Pro
   return apiRequest(`/comments${qs}`);
 }
 
-export function submitComment(input: {
-  authorName: string;
-  authorRole?: string;
-  content: string;
-  image?: File;
-}): Promise<{ message: string; comment: CommentItem }> {
+export function submitComment(input: { authorName: string; authorRole?: string; content: string; image?: File; }): Promise<{ message: string; comment: CommentItem }> {
   if (input.image) {
     const formData = new FormData();
     formData.append('authorName', input.authorName);
@@ -105,8 +96,6 @@ export function likeComment(id: number): Promise<{ liked: boolean; likesCount: n
   return apiRequest(`/comments/${id}/like`, { method: 'POST' });
 }
 
-export function submitContact(
-  input: CreateContactInput
-): Promise<{ message: string; contact: ContactMessage }> {
+export function submitContact(input: CreateContactInput): Promise<{ message: string; contact: ContactMessage }> {
   return apiRequest('/contact', { method: 'POST', body: input });
 }

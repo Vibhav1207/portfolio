@@ -76,8 +76,7 @@ export const createProjectSchema = z.object({
 
 export const updateProjectSchema = createProjectSchema.partial().refine(
   (data) => Object.keys(data).length > 0,
-  "At least one field must be provided"
-);
+  "At least one field must be provided");
 
 export const createFeatureSchema = z.object({
   title: z.string().trim().min(1).max(150),
@@ -88,8 +87,7 @@ export const createFeatureSchema = z.object({
 
 export const updateFeatureSchema = createFeatureSchema.partial().refine(
   (data) => Object.keys(data).length > 0,
-  "At least one field must be provided"
-);
+  "At least one field must be provided");
 
 export const createTechnologySchema = z.object({
   name: z.string().trim().min(1).max(100),
@@ -109,8 +107,7 @@ export const createTechnologySchema = z.object({
 
 export const updateTechnologySchema = createTechnologySchema.partial().refine(
   (data) => Object.keys(data).length > 0,
-  "At least one field must be provided"
-);
+  "At least one field must be provided");
 
 const isoDateString = z
   .string()
@@ -131,8 +128,7 @@ export const createCertificateSchema = z
   })
   .refine(
     (d) => !d.expiryDate || d.expiryDate >= d.issueDate,
-    "expiryDate cannot be before issueDate"
-  );
+    "expiryDate cannot be before issueDate");
 
 export const updateCertificateSchema = z
   .object({
@@ -184,10 +180,7 @@ export const createCommentSchema = z.object({
 });
 
 export const moderateCommentSchema = z
-  .object({
-    status: z.enum(["pending", "approved", "rejected"]).optional(),
-    isPinned: z.boolean().optional(),
-  })
+  .object({ status: z.enum(["pending", "approved", "rejected"]).optional(), isPinned: z.boolean().optional() })
   .refine((data) => Object.keys(data).length > 0, "Provide status and/or isPinned");
 
 export const listAdminCommentsQuerySchema = z.object({

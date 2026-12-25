@@ -51,13 +51,9 @@ export async function createComment(req, res, next) {
       `INSERT INTO comments (author_name, author_role, content, image_url, status)
        VALUES ($1, $2, $3, $4, 'pending')
        RETURNING id, author_name, author_role, content, image_url, status, is_pinned, likes_count, created_at`,
-      [authorName, authorRole || null, content, imageUrl]
-    );
+      [authorName, authorRole || null, content, imageUrl]);
 
-    return res.status(201).json({
-      message: "Comment submitted and awaiting moderation",
-      comment: toCamelCase(result.rows[0]),
-    });
+    return res.status(201).json({ message: "Comment submitted and awaiting moderation", comment: toCamelCase(result.rows[0]) });
   } catch (error) {
     return next(error);
   }
@@ -72,8 +68,7 @@ export async function likeComment(req, res, next) {
     const outcome = await withTransaction(async (client) => {
       const commentCheck = await client.query(
         "SELECT id, likes_count FROM comments WHERE id = $1 AND status = 'approved'",
-        [id]
-      );
+        [id]);
 
       if (commentCheck.rows.length === 0) {
         throw new AppError(404, "Comment not found", "COMMENT_NOT_FOUND");
@@ -84,14 +79,10 @@ export async function likeComment(req, res, next) {
          VALUES ($1, $2)
          ON CONFLICT (comment_id, voter_hash) DO NOTHING
          RETURNING id`,
-        [id, voterHash]
-      );
+        [id, voterHash]);
 
       if (insertLike.rows.length === 0) {
-        return {
-          alreadyLiked: true,
-          likesCount: commentCheck.rows[0].likes_count,
-        };
+        return { alreadyLiked: true, likesCount: commentCheck.rows[0].likes_count };
       }
 
       const updated = await client.query(
@@ -99,13 +90,9 @@ export async function likeComment(req, res, next) {
          SET likes_count = likes_count + 1, updated_at = CURRENT_TIMESTAMP
          WHERE id = $1
          RETURNING likes_count`,
-        [id]
-      );
+        [id]);
 
-      return {
-        alreadyLiked: false,
-        likesCount: updated.rows[0].likes_count,
-      };
+      return { alreadyLiked: false, likesCount: updated.rows[0].likes_count };
     });
 
     if (outcome.alreadyLiked) {
@@ -118,10 +105,7 @@ export async function likeComment(req, res, next) {
       });
     }
 
-    return res.status(200).json({
-      liked: true,
-      likesCount: outcome.likesCount,
-    });
+    return res.status(200).json({ liked: true, likesCount: outcome.likesCount });
   } catch (error) {
     return next(error);
   }

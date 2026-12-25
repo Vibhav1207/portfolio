@@ -5,9 +5,7 @@
 .about {
     position: relative;
     min-height: clamp(400px, 33.33vw, 720px);
-
     background: #f2e4ca url("../assets/about-background.png") left center / cover no-repeat;
-
     color: #17130f;
     overflow: hidden;
 }
@@ -17,11 +15,12 @@
 ============================== */
 
 .about-container {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: 35% minmax(0, 1fr);
     gap: 4%;
     align-items: center;
-
     width: 100%;
     min-height: inherit;
     padding: 60px 6% 100px;
@@ -35,7 +34,6 @@
 .about-content {
     grid-column: 2;
     grid-row: 1;
-
     width: 100%;
     max-width: 750px;
 }
@@ -48,7 +46,6 @@
     display: flex;
     align-items: center;
     gap: 16px;
-
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -72,7 +69,6 @@
     font-weight: 700;
     font-style: italic;
     line-height: 1.15;
-
     margin: 14px 0 20px;
 }
 
@@ -95,51 +91,35 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 16px;
-
     margin-top: 28px;
 }
 
 .about-button {
     position: relative;
     isolation: isolate;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 12px 26px;
-
     border: 1px solid #17130f;
     border-radius: 8px;
-
     color: #17130f;
-
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-
     cursor: pointer;
-
-    transition:
-        transform 0.25s ease,
-        background-color 0.25s ease,
-        color 0.25s ease;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
-
-/* Download CV hover */
 
 .about-button:not(.about-button--primary):hover {
     background-color: #17130f;
     color: #f2e4ca;
 }
 
-/* Primary brush-stroke button */
-
 .about-button--primary {
     background: transparent;
     border: none;
     padding: 13px 32px;
-
     color: #f2e4ca;
 }
 
@@ -148,19 +128,13 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-
     background-color: #bb2d1b;
-
     -webkit-mask:
         url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-
     mask:
         url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-
     transition: background-color 0.3s ease;
 }
-
-/* Button interactions */
 
 .about-button:hover {
     transform: translateY(-3px);
@@ -204,7 +178,6 @@
         opacity: 0;
         transform: translateY(25px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -218,7 +191,6 @@
 @media (min-width: 681px) and (max-width: 1100px) {
     .about {
         min-height: clamp(420px, 56.25vw, 620px);
-
         background-image: url("../assets/about-tablet.png");
         background-size: 100% 100%;
         background-position: center;
@@ -259,14 +231,11 @@
     .about {
         min-height: auto;
         background: #f2e4ca;
-
         border-style: solid;
         border-color: transparent;
         border-width: 76.7vw 0 20vw;
-
         border-image-source:
             url("../assets/about-mobile.png");
-
         border-image-slice: 46% 0 12% 0 fill;
         border-image-repeat: stretch;
     }

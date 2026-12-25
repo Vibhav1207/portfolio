@@ -14,30 +14,26 @@ async function syncProjectTechnologies(client, projectId, technologyIds) {
   const uniqueIds = [...new Set(technologyIds)];
   const existing = await client.query(
     "SELECT id FROM technologies WHERE id = ANY($1::int[])",
-    [uniqueIds]
-  );
+    [uniqueIds]);
 
   if (existing.rows.length !== uniqueIds.length) {
     throw new AppError(
       400,
       "One or more technologyIds do not exist",
-      "INVALID_TECHNOLOGY_ID"
-    );
+      "INVALID_TECHNOLOGY_ID");
   }
 
   for (const techId of uniqueIds) {
     await client.query(
       "INSERT INTO project_technologies (project_id, technology_id) VALUES ($1, $2)",
-      [projectId, techId]
-    );
+      [projectId, techId]);
   }
 }
 
 async function fetchFullProject(client, projectId) {
   const projectResult = await client.query(
     "SELECT * FROM projects WHERE id = $1",
-    [projectId]
-  );
+    [projectId]);
   if (projectResult.rows.length === 0) return null;
 
   const [techResult, featureResult] = await Promise.all([
@@ -58,11 +54,7 @@ async function fetchFullProject(client, projectId) {
     ),
   ]);
 
-  return {
-    ...toCamelCase(projectResult.rows[0]),
-    technologies: toCamelCase(techResult.rows),
-    features: toCamelCase(featureResult.rows),
-  };
+  return { ...toCamelCase(projectResult.rows[0]), technologies: toCamelCase(techResult.rows), features: toCamelCase(featureResult.rows) };
 }
 
 // ---------- Projects ----------
@@ -86,8 +78,7 @@ export async function createProject(req, res, next) {
           data.githubUrl ?? null,
           data.featured ?? false,
           data.displayOrder ?? 0,
-        ]
-      );
+        ]);
 
       const projectId = insertResult.rows[0].id;
       if (data.technologyIds?.length) {
@@ -141,8 +132,7 @@ export async function updateProject(req, res, next) {
           `UPDATE projects
            SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
            WHERE id = $${values.length}`,
-          values
-        );
+          values);
       }
 
       if (Object.prototype.hasOwnProperty.call(data, "technologyIds")) {
@@ -165,16 +155,14 @@ export async function deleteProject(req, res, next) {
     const deletedMedia = await withTransaction(async (client) => {
       const existing = await client.query(
         "SELECT image_url FROM projects WHERE id = $1",
-        [id]
-      );
+        [id]);
       if (existing.rows.length === 0) {
         throw new AppError(404, "Project not found", "PROJECT_NOT_FOUND");
       }
 
       const features = await client.query(
         "SELECT image_url FROM project_features WHERE project_id = $1 AND image_url IS NOT NULL",
-        [id]
-      );
+        [id]);
 
       await client.query("DELETE FROM projects WHERE id = $1", [id]);
 
@@ -198,8 +186,7 @@ export async function uploadProjectImage(req, res, next) {
 
     const existing = await pool.query(
       "SELECT id, image_url FROM projects WHERE id = $1",
-      [id]
-    );
+      [id]);
     if (existing.rows.length === 0) {
       return next(new AppError(404, "Project not found", "PROJECT_NOT_FOUND"));
     }
@@ -210,17 +197,13 @@ export async function uploadProjectImage(req, res, next) {
        SET image_url = $1, updated_at = CURRENT_TIMESTAMP
        WHERE id = $2
        RETURNING *`,
-      [saved.url, id]
-    );
+      [saved.url, id]);
 
     if (existing.rows[0].image_url) {
       await deleteImageByUrl(existing.rows[0].image_url);
     }
 
-    return res.status(200).json({
-      project: toCamelCase(updated.rows[0]),
-      media: saved,
-    });
+    return res.status(200).json({ project: toCamelCase(updated.rows[0]), media: saved });
   } catch (error) {
     return next(error);
   }
@@ -250,8 +233,7 @@ export async function createProjectFeature(req, res, next) {
         data.description,
         data.imageUrl ?? null,
         data.displayOrder ?? 0,
-      ]
-    );
+      ]);
 
     return res.status(201).json({ feature: toCamelCase(result.rows[0]) });
   } catch (error) {
@@ -266,12 +248,7 @@ export async function updateProjectFeature(req, res, next) {
 
     const fields = [];
     const values = [];
-    const map = {
-      title: "title",
-      description: "description",
-      imageUrl: "image_url",
-      displayOrder: "display_order",
-    };
+    const map = { title: "title", description: "description", imageUrl: "image_url", displayOrder: "display_order" };
 
     for (const [key, column] of Object.entries(map)) {
       if (Object.prototype.hasOwnProperty.call(data, key)) {
@@ -286,8 +263,7 @@ export async function updateProjectFeature(req, res, next) {
        SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
        WHERE id = $${values.length - 1} AND project_id = $${values.length}
        RETURNING *`,
-      values
-    );
+      values);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Project feature not found", "FEATURE_NOT_FOUND"));
@@ -307,8 +283,7 @@ export async function deleteProjectFeature(req, res, next) {
       `DELETE FROM project_features
        WHERE id = $1 AND project_id = $2
        RETURNING image_url`,
-      [featureId, projectId]
-    );
+      [featureId, projectId]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Project feature not found", "FEATURE_NOT_FOUND"));
@@ -330,8 +305,7 @@ export async function uploadFeatureImage(req, res, next) {
 
     const existing = await pool.query(
       "SELECT id, image_url FROM project_features WHERE id = $1 AND project_id = $2",
-      [featureId, projectId]
-    );
+      [featureId, projectId]);
     if (existing.rows.length === 0) {
       return next(new AppError(404, "Project feature not found", "FEATURE_NOT_FOUND"));
     }
@@ -342,17 +316,13 @@ export async function uploadFeatureImage(req, res, next) {
        SET image_url = $1, updated_at = CURRENT_TIMESTAMP
        WHERE id = $2 AND project_id = $3
        RETURNING *`,
-      [saved.url, featureId, projectId]
-    );
+      [saved.url, featureId, projectId]);
 
     if (existing.rows[0].image_url) {
       await deleteImageByUrl(existing.rows[0].image_url);
     }
 
-    return res.status(200).json({
-      feature: toCamelCase(updated.rows[0]),
-      media: saved,
-    });
+    return res.status(200).json({ feature: toCamelCase(updated.rows[0]), media: saved });
   } catch (error) {
     return next(error);
   }
@@ -377,8 +347,7 @@ export async function createTechnology(req, res, next) {
         data.description ?? null,
         data.featured ?? false,
         data.displayOrder ?? 0,
-      ]
-    );
+      ]);
 
     return res.status(201).json({ technology: toCamelCase(result.rows[0]) });
   } catch (error) {
@@ -416,8 +385,7 @@ export async function updateTechnology(req, res, next) {
        SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
        WHERE id = $${values.length}
        RETURNING *`,
-      values
-    );
+      values);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Technology not found", "TECHNOLOGY_NOT_FOUND"));
@@ -434,8 +402,7 @@ export async function deleteTechnology(req, res, next) {
     const { id } = req.validated.params;
     const result = await pool.query(
       "DELETE FROM technologies WHERE id = $1 RETURNING id",
-      [id]
-    );
+      [id]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Technology not found", "TECHNOLOGY_NOT_FOUND"));
@@ -467,8 +434,7 @@ export async function createCertificate(req, res, next) {
         data.description ?? null,
         data.featured ?? false,
         data.displayOrder ?? 0,
-      ]
-    );
+      ]);
 
     return res.status(201).json({ certificate: toCamelCase(result.rows[0]) });
   } catch (error) {
@@ -483,16 +449,13 @@ export async function updateCertificate(req, res, next) {
 
     const existing = await pool.query(
       "SELECT issue_date, expiry_date FROM certificates WHERE id = $1",
-      [id]
-    );
+      [id]);
     if (existing.rows.length === 0) {
       return next(new AppError(404, "Certificate not found", "CERTIFICATE_NOT_FOUND"));
     }
 
     const effectiveIssueDate = data.issueDate ?? existing.rows[0].issue_date.toISOString().slice(0, 10);
-    const effectiveExpiryDate = Object.prototype.hasOwnProperty.call(data, "expiryDate")
-      ? data.expiryDate
-      : existing.rows[0].expiry_date
+    const effectiveExpiryDate = Object.prototype.hasOwnProperty.call(data, "expiryDate") ? data.expiryDate : existing.rows[0].expiry_date
       ? existing.rows[0].expiry_date.toISOString().slice(0, 10)
       : null;
 
@@ -502,8 +465,7 @@ export async function updateCertificate(req, res, next) {
           400,
           "expiryDate cannot be before issueDate",
           "INVALID_DATE_RANGE"
-        )
-      );
+        ));
     }
 
     const fields = [];
@@ -534,8 +496,7 @@ export async function updateCertificate(req, res, next) {
        SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
        WHERE id = $${values.length}
        RETURNING *`,
-      values
-    );
+      values);
 
     return res.status(200).json({ certificate: toCamelCase(result.rows[0]) });
   } catch (error) {
@@ -548,8 +509,7 @@ export async function deleteCertificate(req, res, next) {
     const { id } = req.validated.params;
     const result = await pool.query(
       "DELETE FROM certificates WHERE id = $1 RETURNING image_url",
-      [id]
-    );
+      [id]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Certificate not found", "CERTIFICATE_NOT_FOUND"));
@@ -570,8 +530,7 @@ export async function uploadCertificateImage(req, res, next) {
     const { id } = req.validated.params;
     const existing = await pool.query(
       "SELECT id, image_url FROM certificates WHERE id = $1",
-      [id]
-    );
+      [id]);
     if (existing.rows.length === 0) {
       return next(new AppError(404, "Certificate not found", "CERTIFICATE_NOT_FOUND"));
     }
@@ -582,17 +541,13 @@ export async function uploadCertificateImage(req, res, next) {
        SET image_url = $1, updated_at = CURRENT_TIMESTAMP
        WHERE id = $2
        RETURNING *`,
-      [saved.url, id]
-    );
+      [saved.url, id]);
 
     if (existing.rows[0].image_url) {
       await deleteImageByUrl(existing.rows[0].image_url);
     }
 
-    return res.status(200).json({
-      certificate: toCamelCase(updated.rows[0]),
-      media: saved,
-    });
+    return res.status(200).json({ certificate: toCamelCase(updated.rows[0]), media: saved });
   } catch (error) {
     return next(error);
   }
@@ -606,8 +561,7 @@ export async function updateProfile(req, res, next) {
 
     const profile = await withTransaction(async (client) => {
       await client.query(
-        "INSERT INTO portfolio_profile (id) VALUES (1) ON CONFLICT (id) DO NOTHING"
-      );
+        "INSERT INTO portfolio_profile (id) VALUES (1) ON CONFLICT (id) DO NOTHING");
 
       const fields = [];
       const values = [];
@@ -635,8 +589,7 @@ export async function updateProfile(req, res, next) {
           `UPDATE portfolio_profile
            SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
            WHERE id = 1`,
-          values
-        );
+          values);
       }
 
       if (Object.prototype.hasOwnProperty.call(data, "socialLinks")) {
@@ -651,22 +604,16 @@ export async function updateProfile(req, res, next) {
               link.url,
               link.icon ?? null,
               link.displayOrder ?? 0,
-            ]
-          );
+            ]);
         }
       }
 
       const [profileRow, linksRows] = await Promise.all([
         client.query("SELECT * FROM portfolio_profile WHERE id = 1"),
-        client.query(
-          "SELECT * FROM social_links WHERE profile_id = 1 ORDER BY display_order ASC, id ASC"
-        ),
+        client.query("SELECT * FROM social_links WHERE profile_id = 1 ORDER BY display_order ASC, id ASC"),
       ]);
 
-      return {
-        ...toCamelCase(profileRow.rows[0]),
-        socialLinks: toCamelCase(linksRows.rows),
-      };
+      return { ...toCamelCase(profileRow.rows[0]), socialLinks: toCamelCase(linksRows.rows) };
     });
 
     return res.status(200).json({ profile });
@@ -678,8 +625,7 @@ export async function updateProfile(req, res, next) {
 export async function uploadProfileAvatar(req, res, next) {
   try {
     const existing = await pool.query(
-      "SELECT avatar_url FROM portfolio_profile WHERE id = 1"
-    );
+      "SELECT avatar_url FROM portfolio_profile WHERE id = 1");
     const saved = await saveImage(req.file, "profile");
 
     await pool.query(
@@ -687,8 +633,7 @@ export async function uploadProfileAvatar(req, res, next) {
        VALUES (1, $1)
        ON CONFLICT (id) DO UPDATE
        SET avatar_url = EXCLUDED.avatar_url, updated_at = CURRENT_TIMESTAMP`,
-      [saved.url]
-    );
+      [saved.url]);
 
     if (existing.rows[0]?.avatar_url) {
       await deleteImageByUrl(existing.rows[0].avatar_url);
@@ -717,8 +662,7 @@ export async function listAdminComments(req, res, next) {
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
     const countResult = await pool.query(
       `SELECT COUNT(*)::int AS total FROM comments ${whereClause}`,
-      params
-    );
+      params);
     const total = countResult.rows[0].total;
 
     const listParams = [...params, limit, offset];
@@ -728,8 +672,7 @@ export async function listAdminComments(req, res, next) {
        ${whereClause}
        ORDER BY is_pinned DESC, created_at DESC, id DESC
        LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
-      listParams
-    );
+      listParams);
 
     return res.status(200).json({
       comments: toCamelCase(result.rows),
@@ -769,8 +712,7 @@ export async function moderateComment(req, res, next) {
        SET ${fields.join(", ")}, updated_at = CURRENT_TIMESTAMP
        WHERE id = $${values.length}
        RETURNING *`,
-      values
-    );
+      values);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Comment not found", "COMMENT_NOT_FOUND"));
@@ -787,8 +729,7 @@ export async function deleteComment(req, res, next) {
     const { id } = req.validated.params;
     const result = await pool.query(
       "DELETE FROM comments WHERE id = $1 RETURNING image_url",
-      [id]
-    );
+      [id]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Comment not found", "COMMENT_NOT_FOUND"));
@@ -821,8 +762,7 @@ export async function listContactMessages(req, res, next) {
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
     const countResult = await pool.query(
       `SELECT COUNT(*)::int AS total FROM contact_messages ${whereClause}`,
-      params
-    );
+      params);
     const total = countResult.rows[0].total;
 
     const listParams = [...params, limit, offset];
@@ -832,8 +772,7 @@ export async function listContactMessages(req, res, next) {
        ${whereClause}
        ORDER BY created_at DESC, id DESC
        LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
-      listParams
-    );
+      listParams);
 
     return res.status(200).json({
       messages: toCamelCase(result.rows),
@@ -859,8 +798,7 @@ export async function updateContactMessageStatus(req, res, next) {
        SET status = $1, updated_at = CURRENT_TIMESTAMP
        WHERE id = $2
        RETURNING *`,
-      [status, id]
-    );
+      [status, id]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Contact message not found", "CONTACT_NOT_FOUND"));
@@ -877,8 +815,7 @@ export async function deleteContactMessage(req, res, next) {
     const { id } = req.validated.params;
     const result = await pool.query(
       "DELETE FROM contact_messages WHERE id = $1 RETURNING id",
-      [id]
-    );
+      [id]);
 
     if (result.rows.length === 0) {
       return next(new AppError(404, "Contact message not found", "CONTACT_NOT_FOUND"));

@@ -13,13 +13,11 @@ export async function runMigrations({ targetPool = pool, logger = console } = {}
       CREATE TABLE IF NOT EXISTS schema_migrations (
         id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         filename VARCHAR(255) NOT NULL UNIQUE,
-        applied_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-      );
+        applied_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);
     `);
 
     const appliedResult = await client.query(
-      "SELECT filename FROM schema_migrations ORDER BY filename ASC"
-    );
+      "SELECT filename FROM schema_migrations ORDER BY filename ASC");
     const applied = new Set(appliedResult.rows.map((row) => row.filename));
 
     const entries = await fs.readdir(migrationsDir);
@@ -38,8 +36,7 @@ export async function runMigrations({ targetPool = pool, logger = console } = {}
         await client.query(sql);
         await client.query(
           "INSERT INTO schema_migrations (filename) VALUES ($1)",
-          [filename]
-        );
+          [filename]);
         await client.query("COMMIT");
         count += 1;
         logger.log(`[migrate] applied ${filename}`);

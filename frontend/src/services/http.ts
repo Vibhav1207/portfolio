@@ -29,9 +29,7 @@ interface RequestOptions extends Omit<RequestInit, 'body'> {
   includeCsrf?: boolean;
 }
 
-export function buildQueryString(
-  params: Record<string, string | number | boolean | undefined | null>
-): string {
+export function buildQueryString(params: Record<string, string | number | boolean | undefined | null>): string {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== '') {
@@ -63,9 +61,7 @@ export async function apiRequest<T>(
     credentials: 'include',
     headers,
     body:
-      body === undefined
-        ? undefined
-        : isFormData
+      body === undefined ? undefined : isFormData
           ? body
           : JSON.stringify(body),
   });
@@ -78,8 +74,7 @@ export async function apiRequest<T>(
       response.status,
       errPayload?.error?.code || 'HTTP_ERROR',
       errPayload?.error?.message || `Request failed with status ${response.status}`,
-      errPayload?.error?.details
-    );
+      errPayload?.error?.details);
   }
 
   return payload as T;

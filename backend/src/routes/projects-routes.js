@@ -1,8 +1,5 @@
 import express from "express";
-import {
-  getProjectBySlug,
-  listProjects,
-} from "../controllers/projects.controller.js";
+import { getProjectBySlug, listProjects } from "../controllers/projects.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { listProjectsQuerySchema } from "../validators/schemas.js";
 

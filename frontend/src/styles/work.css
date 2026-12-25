@@ -4,21 +4,41 @@
 
 .selected-work {
     position: relative;
-
+    z-index: 2;
     color: #17130f;
     background-color: #f2e4ca;
-
     border-style: solid;
     border-color: transparent;
-
     border-width:
         clamp(24px, 6.67vw, 130px) 0 clamp(32px, 9vw, 150px);
-
     border-image-source:
         url("../assets/work-background.png");
-
     border-image-slice: 20% 0 27% 0 fill;
     border-image-repeat: stretch;
+}
+
+/* Organic painted ink-brush edges matching Hero -> About */
+.selected-work::before,
+.selected-work::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: clamp(24px, 3vw, 44px);
+    background-color: #11100e;
+    -webkit-mask: url("../assets/brush-edge.svg") center / 100% 100% no-repeat;
+    mask: url("../assets/brush-edge.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.selected-work::before {
+    top: calc(-1 * clamp(24px, 6.67vw, 130px) - 1px);
+    transform: scaleY(-1);
+}
+
+.selected-work::after {
+    bottom: calc(-1 * clamp(32px, 9vw, 150px) - 1px);
 }
 
 .work-container {
@@ -35,7 +55,6 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 24px;
     margin-bottom: 34px;
 }
@@ -44,7 +63,6 @@
     display: flex;
     align-items: center;
     gap: 14px;
-
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -55,18 +73,15 @@
     content: "";
     width: 65px;
     height: 2px;
-
     background-color: #bb2d1b;
 }
 
 .work-heading h2 {
     font-family: var(--font-heading, Georgia, serif);
-
     font-size: clamp(42px, 5vw, 85px);
     font-style: italic;
     font-weight: 700;
     line-height: 1.15;
-
     margin-top: 10px;
 }
 
@@ -97,21 +112,15 @@
 .work-tabs button {
     position: relative;
     isolation: isolate;
-
     padding: 10px 28px;
-
     background: transparent;
     color: #17130f;
-
     border: 1px solid #17130f;
     border-radius: 7px;
-
     font-size: 14px;
     font-weight: 600;
     font-family: inherit;
-
     cursor: pointer;
-
     transition: color 0.25s ease;
 }
 
@@ -125,9 +134,7 @@
     position: absolute;
     inset: -2px;
     z-index: -1;
-
     background: #bb2d1b;
-
     mask:
         url("../assets/brush-button.svg") center / 100% 100% no-repeat;
 }
@@ -150,18 +157,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-
     width: 100%;
     padding: 11px 15px;
-
     border: 1px solid #8d7960;
     border-radius: 8px;
-
     background: rgba(242, 228, 202, 0.5);
-
-    transition:
-        border-color 0.25s ease,
-        background-color 0.25s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .work-search:focus-within {
@@ -176,13 +177,10 @@
 .work-search input {
     flex: 1;
     min-width: 0;
-
     background: transparent;
     border: none;
     outline: none;
-
     color: #17130f;
-
     font-family: inherit;
     font-size: 13px;
 }
@@ -197,10 +195,8 @@
 
 .work-message {
     padding: 24px 0;
-
     font-size: 15px;
     color: #796a59;
-
     text-align: center;
 }
 
@@ -215,7 +211,6 @@
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 20px;
 }
 
@@ -226,52 +221,37 @@
 .project-card {
     position: relative;
     isolation: isolate;
-
     display: flex;
     flex-direction: column;
-
     border: 1px solid #514332;
     border-radius: 14px;
-
     background: rgba(242, 228, 202, 0.45);
-
     padding: 9px;
-
     overflow: hidden;
 }
-
-/* Upper-left crimson brush decoration */
 
 .project-card::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-
     width: clamp(100px, 15vw, 240px);
     aspect-ratio: 1;
-
     background:
         url("../assets/project-brush.png") top left / contain no-repeat;
-
     pointer-events: none;
     z-index: 2;
 }
-
-/* Lower-right mountain decoration */
 
 .project-card::after {
     content: "";
     position: absolute;
     bottom: 0;
     right: 0;
-
     width: clamp(160px, 18vw, 320px);
     aspect-ratio: 3 / 2;
-
     background:
         url("../assets/project-mountain.png") bottom right / contain no-repeat;
-
     opacity: 0.85;
     pointer-events: none;
     z-index: 0;
@@ -283,34 +263,26 @@
 
 .project-image {
     position: relative;
-
     width: 100%;
     aspect-ratio: 16 / 9;
-
     border-radius: 9px;
     overflow: hidden;
-
     background-color: #17130f;
 }
 
 .project-image img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
 
 .project-image-placeholder {
     display: grid;
     place-items: center;
-
     width: 100%;
     height: 100%;
-
     color: #f2e4ca;
-
     font-size: 24px;
     font-weight: 700;
 }
@@ -322,17 +294,14 @@
 .project-content {
     position: relative;
     z-index: 1;
-
     display: flex;
     flex-direction: column;
     flex: 1;
-
     padding: 18px 16px;
 }
 
 .project-content h3 {
     font-family: var(--font-heading, Georgia, serif);
-
     font-size: clamp(26px, 2.8vw, 46px);
     font-style: italic;
     line-height: 1.15;
@@ -341,7 +310,6 @@
 .project-content p {
     font-size: 15px;
     line-height: 1.65;
-
     margin: 12px 0;
 }
 
@@ -353,18 +321,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-
     margin-bottom: 20px;
 }
 
 .project-tech-tag {
     padding: 5px 14px;
-
     border: 1px solid #a99676;
     border-radius: 30px;
-
     background: rgba(128, 93, 52, 0.08);
-
     font-size: 12px;
     font-weight: 600;
 }
@@ -377,41 +341,29 @@
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-
     margin-top: auto;
 }
 
 .project-button {
     position: relative;
     isolation: isolate;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     border: 1px solid #17130f;
     border-radius: 7px;
-
     padding: 11px 24px;
-
     color: #17130f;
     text-decoration: none;
-
     font-size: 14px;
     font-weight: 600;
-
-    transition:
-        transform 0.25s ease,
-        color 0.25s ease,
-        background-color 0.25s ease;
+    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 }
 
 .project-button:not(.project-button--primary):hover {
     color: #f2e4ca;
     background-color: #17130f;
 }
-
-/* Primary brush stroke buttons */
 
 .project-button--primary {
     color: #f2e4ca;
@@ -423,12 +375,9 @@
     position: absolute;
     inset: -1px;
     z-index: -1;
-
     background-color: #bb2d1b;
-
     mask:
         url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-
     transition: background-color 0.25s ease;
 }
 
@@ -455,16 +404,13 @@
 
 .project-card--featured {
     grid-column: 1 / -1;
-
     display: grid;
     grid-template-columns: 57% minmax(0, 1fr);
-
     gap: 12px;
 }
 
 .project-card--featured .project-image {
     aspect-ratio: auto;
-
     min-height: clamp(240px, 20vw, 380px);
 }
 
@@ -477,15 +423,11 @@
     margin-top: 20px;
 }
 
-/* Larger mountain for featured cards */
-
 .project-card--featured::after {
     width: clamp(260px, 26vw, 480px);
     aspect-ratio: 3 / 2;
-
     bottom: 0;
     right: 0;
-
     opacity: 0.9;
 }
 
@@ -494,7 +436,6 @@
 ==================================== */
 
 @media (max-width: 900px) {
-
     .work-header {
         align-items: flex-start;
         flex-direction: column;
@@ -519,7 +460,6 @@
 ==================================== */
 
 @media (max-width: 600px) {
-
     .work-controls {
         width: 100%;
     }
@@ -558,7 +498,6 @@
 ==================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .project-button,
     .project-button--primary::before,
     .work-search,
@@ -594,38 +533,28 @@
 .certificate-card {
     display: flex;
     flex-direction: column;
-
     padding: 10px;
-
     border: 1px solid #514332;
     border-radius: 12px;
-
     background: rgba(242, 228, 202, 0.5);
-
     overflow: hidden;
 }
 
 .certificate-image {
     display: grid;
     place-items: center;
-
     width: 100%;
     aspect-ratio: 16 / 11;
-
     background-color: rgba(187, 45, 27, 0.08);
-
     border-radius: 8px;
     overflow: hidden;
-
     color: #bb2d1b;
 }
 
 .certificate-image img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: contain;
 }
 
@@ -634,14 +563,12 @@
     flex-direction: column;
     flex: 1;
     align-items: flex-start;
-
     gap: 10px;
     padding: 16px 10px;
 }
 
 .certificate-content h3 {
     font-family: var(--font-heading, Georgia, serif);
-
     font-size: 25px;
     font-style: italic;
     line-height: 1.3;
@@ -654,7 +581,6 @@
 
 .certificate-date {
     color: #bb2d1b;
-
     font-size: 12px;
     font-weight: 600;
 }
@@ -675,16 +601,12 @@
 
 .technology-category {
     font-family: var(--font-heading, Georgia, serif);
-
     font-size: 32px;
     font-style: italic;
     text-transform: capitalize;
-
     margin-bottom: 18px;
     padding-bottom: 10px;
-
     border-bottom: 1px solid #a99676;
-
     color: #bb2d1b;
 }
 
@@ -695,7 +617,6 @@
 .work-technologies-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 16px;
 }
 
@@ -703,14 +624,10 @@
     display: flex;
     align-items: center;
     gap: 20px;
-
     padding: 18px;
-
     background: rgba(242, 228, 202, 0.45);
-
     border: 1px solid #a99676;
     border-radius: 10px;
-
     transition: transform 0.25s ease;
 }
 
@@ -721,14 +638,10 @@
 .work-technology-icon {
     display: grid;
     place-items: center;
-
     flex-shrink: 0;
-
     width: 76px;
     aspect-ratio: 4 / 5;
-
     padding: 14px 10px 5px;
-
     background:
         url("../assets/technology-tag.png") center / 100% 100% no-repeat;
 }
@@ -752,9 +665,7 @@
 .work-technology-content p {
     font-size: 13px;
     line-height: 1.6;
-
     margin-top: 6px;
-
     color: #796a59;
 }
 
@@ -763,7 +674,6 @@
 ==================================== */
 
 @media (max-width: 1000px) {
-
     .certificates-grid,
     .work-technologies-grid {
         grid-template-columns:
@@ -772,7 +682,6 @@
 }
 
 @media (max-width: 600px) {
-
     .certificates-grid,
     .work-technologies-grid {
         grid-template-columns: minmax(0, 1fr);

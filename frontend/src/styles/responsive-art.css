@@ -1,0 +1,28 @@
+@media (max-width: 1200px) {
+    section.toolkit::before,
+    section.dojo::before,
+    section.contact::before {
+        background-image:
+            linear-gradient(to bottom,
+                rgba(13, 12, 10, 0.08) 0,
+                rgba(13, 12, 10, 0.78) 45px,
+                rgba(13, 12, 10, 0.78) 250px,
+                transparent 400px),
+            url("../assets/toolkit-background.png");
+        background-position: center, center;
+        background-size: 100% 100%, cover;
+        background-repeat: no-repeat;
+    }
+
+    .toolkit-main h2,
+    .dojo-heading h2,
+    .contact-heading h2 {
+        color: #f2e4ca;
+    }
+
+    .toolkit-main h2 span,
+    .dojo-heading h2 span,
+    .contact-heading h2 span {
+        color: #de513b;
+    }
+}

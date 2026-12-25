@@ -5,8 +5,7 @@ let transporter = null;
 
 function isSmtpConfigured() {
   return Boolean(
-    env.smtp.host && env.smtp.from && env.smtp.notifyTo
-  );
+    env.smtp.host && env.smtp.from && env.smtp.notifyTo);
 }
 
 function getTransporter() {

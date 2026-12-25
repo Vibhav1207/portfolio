@@ -15,8 +15,7 @@ export async function listTechnologies(req, res, next) {
     if (search) {
       params.push(`%${search}%`);
       conditions.push(
-        `(name ILIKE $${params.length} OR COALESCE(description, '') ILIKE $${params.length})`
-      );
+        `(name ILIKE $${params.length} OR COALESCE(description, '') ILIKE $${params.length})`);
     }
 
     if (featured !== undefined) {
@@ -30,12 +29,9 @@ export async function listTechnologies(req, res, next) {
        FROM technologies
        ${whereClause}
        ORDER BY display_order ASC, category ASC, name ASC`,
-      params
-    );
+      params);
 
-    return res.status(200).json({
-      technologies: toCamelCase(result.rows),
-    });
+    return res.status(200).json({ technologies: toCamelCase(result.rows) });
   } catch (error) {
     return next(error);
   }
