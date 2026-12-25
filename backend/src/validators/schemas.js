@@ -113,11 +113,14 @@ const isoDateString = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format");
 
+const datePrecisionSchema = z.enum(["day", "month", "year"]);
+
 export const createCertificateSchema = z
   .object({
     title: z.string().trim().min(1).max(200),
     issuer: z.string().trim().min(1).max(150),
     issueDate: isoDateString,
+    issueDatePrecision: datePrecisionSchema.default("day"),
     expiryDate: isoDateString.nullable().optional(),
     credentialId: z.string().trim().max(150).nullable().optional(),
     credentialUrl: optionalUrl,
@@ -135,6 +138,7 @@ export const updateCertificateSchema = z
     title: z.string().trim().min(1).max(200).optional(),
     issuer: z.string().trim().min(1).max(150).optional(),
     issueDate: isoDateString.optional(),
+    issueDatePrecision: datePrecisionSchema.optional(),
     expiryDate: isoDateString.nullable().optional(),
     credentialId: z.string().trim().max(150).nullable().optional(),
     credentialUrl: optionalUrl,

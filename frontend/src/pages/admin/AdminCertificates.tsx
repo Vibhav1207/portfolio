@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { LuAward, LuPlus, LuSearch, LuPencil, LuTrash2, LuArrowLeft, LuSave, LuImagePlus, LuTriangleAlert } from "react-icons/lu";
 
-import type { Certificate, CreateCertificateInput } from "../../types/api";
+import type { Certificate, CreateCertificateInput, DatePrecision } from "../../types/api";
+import { formatCertificateDate, normalizeIssueDate, toInputIssueDate } from "../../utils/certificate-date";
 import { getCertificates } from "../../services/portfolio.api";
 import { createCertificate, updateCertificate, deleteCertificate, uploadCertificateImage } from "../../services/admin.api";
 
@@ -14,6 +15,7 @@ interface CertificateForm {
     title: string;
     issuer: string;
     issueDate: string;
+    issueDatePrecision: DatePrecision;
     expiryDate: string;
     credentialId: string;
     credentialUrl: string;
@@ -26,6 +28,7 @@ const emptyForm: CertificateForm = {
     title: "",
     issuer: "",
     issueDate: "",
+    issueDatePrecision: "day",
     expiryDate: "",
     credentialId: "",
     credentialUrl: "",
@@ -146,8 +149,9 @@ export default function AdminCertificates() {
             title: certificate.title,
             issuer: certificate.issuer,
 
-            issueDate:
-                certificate.issueDate.slice(0, 10),
+            issueDate: toInputIssueDate(certificate.issueDate, certificate.issueDatePrecision ?? "day"),
+
+            issueDatePrecision: certificate.issueDatePrecision ?? "day",
 
             expiryDate:
                 certificate.expiryDate?.slice(0, 10) ?? "",
@@ -189,7 +193,9 @@ export default function AdminCertificates() {
                     title: form.title.trim(),
                     issuer: form.issuer.trim(),
 
-                    issueDate: form.issueDate,
+                    issueDate: normalizeIssueDate(form.issueDate, form.issueDatePrecision),
+
+                    issueDatePrecision: form.issueDatePrecision,
 
                     expiryDate: form.expiryDate || null,
 
@@ -332,18 +338,35 @@ export default function AdminCertificates() {
                                 </label>
 
                                 <label className="admin-form-field">
-                                    Issue Date
+                                    Date Precision
+                                    <select
+                                        value={form.issueDatePrecision}
+                                        onChange={(event) => {
+                                            const nextPrecision = event.target.value as DatePrecision;
+                                            const canonical = normalizeIssueDate(form.issueDate, form.issueDatePrecision);
+                                            updateField("issueDatePrecision", nextPrecision);
+                                            updateField("issueDate", canonical ? toInputIssueDate(canonical, nextPrecision) : "");
+                                        }}>
+                                        <option value="day">Full date</option>
+                                        <option value="month">Month and year</option>
+                                        <option value="year">Year only</option>
+                                    </select>
+                                </label>
 
-                                    <input type="date" value={form.issueDate} onChange={(event) =>
-                                            updateField("issueDate", event.target.value)
-                                        }
-                                        required />
+                                <label className="admin-form-field">
+                                    Issue Date
+                                    {form.issueDatePrecision === "year" ? (
+                                        <input type="number" min={1900} max={2100} step={1} placeholder="YYYY" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />
+                                    ) : form.issueDatePrecision === "month" ? (
+                                        <input type="month" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />
+                                    ) : (
+                                        <input type="date" value={form.issueDate} onChange={(event) => updateField("issueDate", event.target.value)} required />)}
                                 </label>
 
                                 <label className="admin-form-field">
                                     Expiry Date (Optional)
 
-                                    <input type="date" value={form.expiryDate} min={form.issueDate || undefined} onChange={(event) =>
+                                    <input type="date" value={form.expiryDate} min={normalizeIssueDate(form.issueDate, form.issueDatePrecision) || undefined} onChange={(event) =>
                                             updateField("expiryDate", event.target.value)
                                         } />
                                 </label>
@@ -551,7 +574,7 @@ export default function AdminCertificates() {
                                                 </div>
                                             </td>
 
-                                            <td>{certificate.issueDate.slice(0, 10)}</td>
+                                            <td>{formatCertificateDate(certificate.issueDate, certificate.issueDatePrecision)}</td>
 
                                             <td>
                                                 <span

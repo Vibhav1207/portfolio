@@ -416,17 +416,28 @@ export async function deleteTechnology(req, res, next) {
 
 // ---------- Certificates ----------
 
+function normalizeCanonicalDate(dateStr, precision) {
+  if (!dateStr) return dateStr;
+  const [year, month = "01", day = "01"] = dateStr.slice(0, 10).split("-");
+  if (precision === "year") return `${year}-01-01`;
+  if (precision === "month") return `${year}-${month}-01`;
+  return `${year}-${month}-${day}`;
+}
+
 export async function createCertificate(req, res, next) {
   try {
     const data = req.validated.body;
+    const precision = data.issueDatePrecision ?? "day";
+    const canonicalIssueDate = normalizeCanonicalDate(data.issueDate, precision);
     const result = await pool.query(
-      `INSERT INTO certificates (title, issuer, issue_date, expiry_date, credential_id, credential_url, image_url, description, featured, display_order)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+      `INSERT INTO certificates (title, issuer, issue_date, issue_date_precision, expiry_date, credential_id, credential_url, image_url, description, featured, display_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        RETURNING *`,
       [
         data.title,
         data.issuer,
-        data.issueDate,
+        canonicalIssueDate,
+        precision,
         data.expiryDate ?? null,
         data.credentialId ?? null,
         data.credentialUrl ?? null,
@@ -448,13 +459,15 @@ export async function updateCertificate(req, res, next) {
     const data = req.validated.body;
 
     const existing = await pool.query(
-      "SELECT issue_date, expiry_date FROM certificates WHERE id = $1",
+      "SELECT issue_date, issue_date_precision, expiry_date FROM certificates WHERE id = $1",
       [id]);
     if (existing.rows.length === 0) {
       return next(new AppError(404, "Certificate not found", "CERTIFICATE_NOT_FOUND"));
     }
 
-    const effectiveIssueDate = data.issueDate ?? existing.rows[0].issue_date.toISOString().slice(0, 10);
+    const effectivePrecision = data.issueDatePrecision ?? existing.rows[0].issue_date_precision ?? "day";
+    const rawIssueDate = data.issueDate ?? existing.rows[0].issue_date.toISOString().slice(0, 10);
+    const effectiveIssueDate = normalizeCanonicalDate(rawIssueDate, effectivePrecision);
     const effectiveExpiryDate = Object.prototype.hasOwnProperty.call(data, "expiryDate") ? data.expiryDate : existing.rows[0].expiry_date
       ? existing.rows[0].expiry_date.toISOString().slice(0, 10)
       : null;
@@ -470,10 +483,16 @@ export async function updateCertificate(req, res, next) {
 
     const fields = [];
     const values = [];
+    const normalizedData = { ...data };
+    if (Object.prototype.hasOwnProperty.call(data, "issueDate") || Object.prototype.hasOwnProperty.call(data, "issueDatePrecision")) {
+      normalizedData.issueDate = effectiveIssueDate;
+    }
+
     const map = {
       title: "title",
       issuer: "issuer",
       issueDate: "issue_date",
+      issueDatePrecision: "issue_date_precision",
       expiryDate: "expiry_date",
       credentialId: "credential_id",
       credentialUrl: "credential_url",
@@ -484,8 +503,8 @@ export async function updateCertificate(req, res, next) {
     };
 
     for (const [key, column] of Object.entries(map)) {
-      if (Object.prototype.hasOwnProperty.call(data, key)) {
-        values.push(data[key]);
+      if (Object.prototype.hasOwnProperty.call(normalizedData, key)) {
+        values.push(normalizedData[key]);
         fields.push(`${column} = $${values.length}`);
       }
     }

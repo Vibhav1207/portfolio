@@ -1,12 +1,13 @@
 import { LuAward } from "react-icons/lu";
 import type { Certificate } from "../types/api";
+import { formatCertificateDate } from "../utils/certificate-date";
 
 interface CertificateCardProps {
     certificate: Certificate;
 }
 
 export default function CertificateCard({ certificate }: CertificateCardProps) {
-    const issueDate = new Date(certificate.issueDate).toLocaleDateString("en-IN", { month: "short", year: "numeric", timeZone: "UTC" });
+    const issueDate = formatCertificateDate(certificate.issueDate, certificate.issueDatePrecision);
 
     return (
         <article className="certificate-card">

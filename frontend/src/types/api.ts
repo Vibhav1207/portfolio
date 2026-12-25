@@ -75,11 +75,14 @@ export interface ProjectDetail extends Omit<Project, 'technologies'> {
   features: ProjectFeature[];
 }
 
+export type DatePrecision = "day" | "month" | "year";
+
 export interface Certificate {
   id: number;
   title: string;
   issuer: string;
   issueDate: string;
+  issueDatePrecision: DatePrecision;
   expiryDate: string | null;
   credentialId: string | null;
   credentialUrl: string | null;
@@ -225,6 +228,7 @@ export interface CreateCertificateInput {
   title: string;
   issuer: string;
   issueDate: string;
+  issueDatePrecision?: DatePrecision;
   expiryDate?: string | null;
   credentialId?: string | null;
   credentialUrl?: string | null;
