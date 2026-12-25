@@ -1,0 +1,219 @@
+/* ==================== ERROR PAGE ==================== */
+
+.error-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: 32px 6% 64px;
+    background-color: var(--color-ink, #0d0d0d);
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    color: var(--color-parchment, #f2e4ca);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    animation: errorReveal 0.6s ease both;
+}
+
+.error-brand-logo {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 42px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-flame, #e3482b);
+}
+
+.error-brand::after {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background-color: var(--color-crimson, #bb2d1b);
+}
+
+.error-page-content {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(48px, 10vh, 110px);
+    max-width: 48%;
+}
+
+.error-code {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(72px, 11vw, 156px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--color-parchment, #f2e4ca);
+    animation: errorReveal 0.7s ease 0.08s both;
+}
+
+.error-code--accent {
+    color: var(--color-flame, #e3482b);
+}
+
+.error-brush {
+    width: min(260px, 65%);
+    height: 9px;
+    margin: 16px 0 22px;
+    background: var(--color-flame, #e3482b);
+    -webkit-mask: url("/errors/assets/brush-button.svg") center / 100% 100% no-repeat;
+    mask: url("/errors/assets/brush-button.svg") center / 100% 100% no-repeat;
+    transform-origin: left center;
+    animation: errorBrushReveal 0.7s ease 0.18s both;
+}
+
+.error-page h1 {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(32px, 4.2vw, 62px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--color-parchment, #f2e4ca);
+    animation: errorReveal 0.75s ease 0.2s both;
+}
+
+.error-page p {
+    max-width: 460px;
+    margin-top: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-parchment, #f2e4ca);
+    animation: errorReveal 0.75s ease 0.3s both;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+    animation: errorReveal 0.75s ease 0.4s both;
+}
+
+.error-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1.5px solid var(--color-parchment, #f2e4ca);
+    border-radius: 10px;
+    background-color: rgba(13, 13, 13, 0.85);
+    color: var(--color-parchment, #f2e4ca);
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.error-button--primary {
+    border: none;
+    background: transparent;
+    padding: 12px 30px;
+}
+
+.error-button--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, #a92316, #c83c25, #8f2117);
+    background-size: 200% 100%;
+    background-position: left center;
+    -webkit-mask: url("/errors/assets/brush-button.svg") center / 100% 100% no-repeat;
+    mask: url("/errors/assets/brush-button.svg") center / 100% 100% no-repeat;
+    transition: background-position 0.35s ease;
+}
+
+.error-button:hover { transform: translateY(-2px); }
+.error-button--primary:hover::before { background-position: right center; }
+.error-button:not(.error-button--primary):hover { background-color: #29201a; }
+.error-button:active { transform: translateY(0); }
+.error-button:focus-visible { outline: 2px solid var(--color-parchment, #f2e4ca); outline-offset: 4px; }
+
+@keyframes errorReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes errorBrushReveal {
+    from { opacity: 0; transform: scaleX(0.1); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 1100px) {
+    .error-page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(13, 13, 13, 0.94) 0%, rgba(13, 13, 13, 0.78) 42%, rgba(13, 13, 13, 0.35) 72%, transparent 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .error-page-content {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .error-code { font-size: clamp(64px, 11vw, 116px); }
+    .error-page h1 { font-size: clamp(28px, 5vw, 48px); }
+    .error-page p { max-width: 36ch; }
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 600px) {
+    .error-page {
+        min-height: max(700px, 100svh);
+        padding: 24px 6% 48px;
+        background-position: 68% bottom;
+    }
+
+    .error-page::before {
+        background: linear-gradient(180deg, #0d0d0d 0%, rgba(13, 13, 13, 0.9) 38%, rgba(13, 13, 13, 0.55) 64%, rgba(13, 13, 13, 0.15) 100%);
+    }
+
+    .error-brand-logo { font-size: 34px; }
+    .error-brand { font-size: 14px; gap: 10px; }
+    .error-page-content { margin-top: 48px; max-width: 100%; }
+    .error-code { font-size: clamp(64px, 18vw, 96px); }
+    .error-page h1 { font-size: clamp(26px, 8vw, 40px); }
+    .error-page p { font-size: 15px; margin-top: 18px; }
+    .error-actions { gap: 10px; margin-top: 24px; }
+    .error-button { min-height: 46px; padding: 12px 20px; font-size: 14px; }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .error-brand,
+    .error-code,
+    .error-brush,
+    .error-page h1,
+    .error-page p,
+    .error-actions { animation: none; }
+
+    .error-button,
+    .error-button--primary::before { transition: none; }
+    .error-button:hover, .error-button:active { transform: none; }
+}

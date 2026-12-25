@@ -7,6 +7,8 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import { adminNavigation } from "./pages/admin/admin-navigation";
 import PageLoader from "./components/PageLoader";
 import FallingLeaves from "./components/FallingLeaves";
+import ErrorBoundary from "./components/ErrorBoundary";
+import ErrorPage from "./components/ErrorPage";
 import heroBackground from "./assets/hero-background.webp";
 import "./styles/animations.css";
 
@@ -71,7 +73,7 @@ function AppRoutes() {
 
       {!isAdminArea && <FallingLeaves />}
 
-      <div key={routeKey} className={ initialLoading || isAdminArea ? "" : "route-reveal"} inert={initialLoading}>
+      <div key={routeKey} className={initialLoading || isAdminArea ? "" : "route-reveal"} inert={initialLoading}>
 
         <Routes location={location}>
           <Route
@@ -115,9 +117,7 @@ function AppRoutes() {
               element={<Navigate to="/admin" replace />} />
           </Route>
 
-          <Route
-            path="*"
-            element={<Navigate to="/" replace />} />
+          <Route path="*" element={<ErrorPage type="404" />} />
         </Routes>
       </div>
 
@@ -126,7 +126,9 @@ function AppRoutes() {
 
 export default function App() {
   return (
+  <ErrorBoundary>
     <BrowserRouter>
       <AppRoutes />
-    </BrowserRouter>);
+    </BrowserRouter>
+  </ErrorBoundary>);
 }

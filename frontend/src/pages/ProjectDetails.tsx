@@ -3,16 +3,31 @@ import { Link, useParams } from "react-router-dom";
 import { LuArrowLeft, LuArrowUpRight, LuGithub } from "react-icons/lu";
 import type { ProjectDetail } from "../types/api";
 import { getProjectBySlug } from "../services/portfolio.api";
+import { ApiError } from "../services/http";
 import { setPageSeo } from "../utils/seo";
 import TechnologyIcon from "../components/TechnologyIcon";
+import ErrorPage from "../components/ErrorPage";
+import type { ErrorPageType } from "../components/ErrorPage";
 import "../styles/project-details.css";
+
+function resolveErrorType(err: unknown): ErrorPageType {
+    if (err instanceof ApiError) {
+        if (err.status === 404) return "404";
+        if (err.status === 403) return "403";
+        if (err.status === 503) return "503";
+        return "500";
+    }
+    if (err instanceof TypeError) return "network";
+    return "500";
+}
 
 export default function ProjectDetails() {
     const { slug } = useParams<{ slug: string }>();
 
     const [project, setProject] = useState<ProjectDetail | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [errorType, setErrorType] = useState<ErrorPageType | null>(null);
+    const [retry, setRetry] = useState(0);
 
     useEffect(() => {
         let active = true;
@@ -21,12 +36,13 @@ export default function ProjectDetails() {
 
         async function loadProject() {
             setLoading(true);
-            setError("");
+            setErrorType(null);
             setProject(null);
 
             try {
                 if (!slug) {
-                    throw new Error("Missing project slug");
+                    if (active) setErrorType("404");
+                    return;
                 }
 
                 const response = await getProjectBySlug(slug);
@@ -37,36 +53,23 @@ export default function ProjectDetails() {
                 }
             } catch (err) {
                 console.error(err);
-
-                if (active) {
-                    setError("Unable to load this project.");
-                }
+                if (active) setErrorType(resolveErrorType(err));
             } finally {
-                if (active) {
-                    setLoading(false);
-                }
+                if (active) setLoading(false);
             }
         }
 
         loadProject();
 
-        return () => {
-            active = false;
-        };
-    }, [slug]);
+    return () => { active = false; };
+}, [slug, retry]);
 
-    if (loading) {
-        return (
-            <main className="project-details-state" role="status">Loading project...</main>);
-    }
+if (loading) {
+    return (<main className="project-details-state" role="status">Loading project...</main>);
+}
 
-    if (error || !project) {
-        return (
-            <main className="project-details-state">
-                <h2>{error || "Project not found."}</h2>
-
-                <Link to="/#work">← Back to Projects</Link>
-            </main>);
+    if (errorType || !project) {
+        return (<ErrorPage type={errorType || "404"} onRetry={() => setRetry((v) => v + 1)} />);
     }
 
     return (

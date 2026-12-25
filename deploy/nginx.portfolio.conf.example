@@ -28,8 +28,28 @@ server {
         log_not_found off;
     }
 
-    # Reverse proxy /api/ to the Express backend on loopback (no caching of API responses)
+    # Custom static error pages (internal only; preserve original HTTP status codes)
+    error_page 403 /errors/403.html;
+    error_page 404 /errors/404.html;
+    error_page 500 /errors/500.html;
+    error_page 502 /errors/502.html;
+    error_page 503 /errors/503.html;
+    error_page 504 /errors/504.html;
+
+    # Public unhashed assets used by standalone error pages (no React/backend needed)
+    location ^~ /errors/assets/ {
+        try_files $uri =404;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000" always;
+    }
+
+    location ^~ /errors/ {
+        internal;
+    }
+
+    # Reverse proxy /api/ to the Express backend on loopback (never replace API JSON errors with HTML)
     location /api/ {
+        proxy_intercept_errors off;
         proxy_pass http://127.0.0.1:5000;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
@@ -72,6 +92,9 @@ server {
     }
 
     # SPA fallback for React Router routes (/projects/:slug, /admin/*)
+    # Note: unknown client-side paths served via index.html return HTTP 200 in an SPA
+    # while React Router renders the custom 404 ErrorPage. Missing /assets/ and upstream
+    # errors return their true HTTP 403/404/500/502/503/504 status codes.
     location / {
         try_files $uri $uri/ /index.html;
     }
