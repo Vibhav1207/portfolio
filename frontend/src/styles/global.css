@@ -1,0 +1,34 @@
+:root {
+    --color-ink: #0d0d0d;
+    --color-parchment: #f2e4ca;
+    --color-crimson: #bb2d1b;
+    --color-flame: #e3482b;
+    --color-ember: #ff8a48;
+
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--color-ink);
+    color: var(--color-parchment);
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}

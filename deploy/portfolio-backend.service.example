@@ -1,0 +1,26 @@
+# Example systemd unit for the Crimson Blade Express backend
+# Place at /etc/systemd/system/portfolio-backend.service
+# Then run:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now portfolio-backend
+
+[Unit]
+Description=Crimson Blade Portfolio Backend API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/var/www/portfolio/backend
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --env-file-if-exists=.env src/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,48 @@
+# Example Nginx site configuration for Crimson Blade Portfolio
+# Place at /etc/nginx/sites-available/portfolio and symlink into sites-enabled/
+# Enable HTTPS with: sudo certbot --nginx -d example.com -d www.example.com
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+
+    # Frontend Vite production build
+    root /var/www/portfolio/frontend/dist;
+    index index.html;
+
+    client_max_body_size 6M;
+
+    # Basic security headers
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Reverse proxy API requests to Express backend
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Serve local uploads via backend when STORAGE_DRIVER=local
+    # (Optional: bypass this block when serving media from AWS S3 / CloudFront)
+    location /uploads/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+    }
+
+    # SPA fallback for React Router
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

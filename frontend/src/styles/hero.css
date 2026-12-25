@@ -1,0 +1,423 @@
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    padding: 32px 6%;
+
+    background-color: var(--color-ink);
+    background-image: url("../assets/hero-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* ==============================
+   BRAND
+============================== */
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+}
+
+.brand-logo {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-flame);
+}
+
+.hero-brand::after {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background-color: var(--color-crimson);
+}
+
+/* ==============================
+   HERO CONTENT
+============================== */
+
+.hero-content {
+    position: relative;
+    margin-top: 8vh;
+    max-width: 45%;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 7vw, 130px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    color: var(--color-parchment);
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--color-flame);
+}
+
+.hero-content h1::after {
+    content: "";
+    display: block;
+    width: min(260px, 65%);
+    height: 9px;
+    margin-top: 15px;
+
+    background: var(--color-flame);
+
+    clip-path: polygon(0% 70%,
+            8% 44%,
+            22% 14%,
+            48% 6%,
+            75% 18%,
+            100% 4%,
+            90% 36%,
+            70% 43%,
+            42% 59%,
+            18% 91%,
+            0% 100%);
+}
+
+.hero-content p {
+    max-width: 450px;
+    margin-top: 30px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-parchment);
+}
+
+/* ==============================
+   BUTTON CONTAINER
+============================== */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+/* ==============================
+   COMMON BUTTON STYLING
+============================== */
+
+.hero-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--color-parchment);
+    text-decoration: none;
+
+    transition: transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* ==============================
+   PRIMARY BRUSH BUTTON
+============================== */
+
+.hero-button--primary {
+    isolation: isolate;
+}
+
+.hero-button--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(110deg,
+            #a92316,
+            #c83c25,
+            #8f2117);
+
+    background-size: 200% 100%;
+    background-position: left center;
+
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+
+    transition: background-position 0.35s ease;
+}
+
+.hero-button--primary:hover::before {
+    background-position: right center;
+}
+
+/* ==============================
+   SECONDARY BUTTON
+============================== */
+
+.hero-button--secondary {
+    border: 1.5px solid var(--color-parchment);
+    border-radius: 10px;
+    background-color: rgba(13, 13, 13, 0.85);
+}
+
+.hero-button--secondary:hover {
+    border-color: var(--color-parchment);
+    background-color: #29201a;
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    filter: none;
+    box-shadow: none;
+}
+
+.hero-button:active {
+    transform: translateY(0);
+}
+
+.hero-button:focus-visible {
+    outline: 2px solid var(--color-parchment);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+    .hero {
+        background-image:
+            linear-gradient(90deg,
+                rgba(13, 13, 13, 0.98) 0%,
+                rgba(13, 13, 13, 0.90) 35%,
+                rgba(13, 13, 13, 0.55) 65%,
+                transparent 100%),
+            url("../assets/hero-background.png");
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 8vw, 88px);
+    }
+
+    .hero-content p {
+        max-width: 34ch;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: max(780px, 100svh);
+        padding: 24px 6%;
+
+        background-image:
+            linear-gradient(180deg,
+                #0d0d0d 0%,
+                rgba(13, 13, 13, 0.95) 35%,
+                rgba(13, 13, 13, 0.65) 55%,
+                transparent 80%),
+            url("../assets/hero-background.png");
+
+        background-size: 100% 100%, auto 75%;
+        background-position: center, 65% bottom;
+    }
+
+    .brand-logo {
+        font-size: 34px;
+    }
+
+    .hero-brand {
+        font-size: 14px;
+        gap: 10px;
+    }
+
+    .hero-content {
+        margin-top: 50px;
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(42px, 10vw, 64px);
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        margin-top: 24px;
+    }
+
+    .hero-actions {
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .hero-button {
+        min-height: 46px;
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-button,
+    .hero-button--primary::before {
+        transition: none;
+    }
+
+    .hero-button:hover {
+        transform: none;
+    }
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-brand {
+    animation: hero-reveal 0.6s ease both;
+}
+
+.hero-content h1 {
+    animation: hero-reveal 0.8s ease 0.15s both;
+}
+
+.hero-content p {
+    animation: hero-reveal 0.8s ease 0.3s both;
+}
+
+.hero-actions {
+    animation: hero-reveal 0.8s ease 0.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-brand,
+    .hero-content h1,
+    .hero-content p,
+    .hero-actions {
+        animation: none;
+    }
+}
+
+/* ==============================
+   Mapple leaves ka part
+============================== */
+
+.hero-leaves {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-brand,
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-leaf {
+    position: absolute;
+    top: -60px;
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+    display: block;
+    opacity: 0.9;
+
+    pointer-events: none;
+    animation: leaf-fall 14s linear infinite;
+}
+
+.hero-leaf:nth-child(1) {
+    left: 12%;
+    animation-delay: -2s;
+}
+
+.hero-leaf:nth-child(2) {
+    left: 35%;
+    animation-delay: -8s;
+}
+
+.hero-leaf:nth-child(3) {
+    left: 52%;
+    animation-delay: -4s;
+}
+
+.hero-leaf:nth-child(4) {
+    left: 70%;
+    animation-delay: -10s;
+}
+
+.hero-leaf:nth-child(5) {
+    left: 85%;
+    animation-delay: -6s;
+}
+
+.hero-leaf:nth-child(6) {
+    left: 95%;
+    animation-delay: -12s;
+}
+
+@keyframes leaf-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-120px, calc(100svh + 100px)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-leaves {
+        display: none;
+    }
+}

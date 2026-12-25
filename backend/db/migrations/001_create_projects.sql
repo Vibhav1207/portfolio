@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS projects (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    title VARCHAR(150) NOT NULL,
+    summary TEXT NOT NULL,
+    description TEXT NOT NULL,
+    image_url TEXT,
+    live_url TEXT,
+    github_url TEXT,
+    featured BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
