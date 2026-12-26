@@ -1,13 +1,14 @@
+/* ==================== SAMURAI DUEL: THE CRIMSON BLADE ==================== */
+
 .dojo {
     position: relative;
     z-index: 1;
-    padding: 70px 0 85px;
+    padding: 68px 0 84px;
     background: #11100e;
     color: #f2e4ca;
     overflow: hidden;
 }
 
-/* Crop baked-in tan edges of toolkit-background.png cleanly at all widths */
 .dojo::before {
     content: "";
     position: absolute;
@@ -17,615 +18,735 @@
     z-index: 0;
 }
 
-.dojo::after {
-    display: none;
-}
-
 .dojo-container {
     position: relative;
     z-index: 1;
-    width: 88%;
-    max-width: 1900px;
+    width: 90%;
+    max-width: 1320px;
     margin: 0 auto;
 }
 
-.dojo-heading {
-    margin-bottom: 32px;
+.duel-loading-shell {
+    min-height: 460px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: 20px;
+    color: #e8d6b5;
 }
 
-.dojo-heading h2 {
+.duel-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ==================== TOP BAR ==================== */
+
+.duel-topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.duel-heading h2 {
     font-family: var(--font-heading, Georgia, serif);
-    font-size: clamp(40px, 4.5vw, 76px);
+    font-size: clamp(36px, 4.2vw, 62px);
     font-weight: 700;
     font-style: italic;
-    line-height: 1.1;
+    line-height: 1.05;
+    color: #f2e4ca;
 }
 
-.dojo-heading h2 span {
+.duel-heading h2 span {
     color: #c03927;
 }
 
-.dojo-heading p {
-    font-size: 15px;
-    margin-top: 12px;
+.duel-heading p {
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: clamp(15px, 1.3vw, 20px);
+    margin-top: 6px;
+    color: #d6c3a3;
 }
 
-.dojo-grid {
+.duel-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.duel-diff-group {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 125, 83, 0.65);
+    background: rgba(15, 11, 8, 0.9);
+}
+
+.duel-diff-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #d6c3a3;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.duel-diff-btn.is-active {
+    background: #a63916;
+    color: #fff2dc;
+}
+
+.duel-diff-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.duel-icon-btn {
+    width: 38px;
+    height: 38px;
     display: grid;
-    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 26px;
+    place-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(167, 125, 83, 0.65);
+    background: rgba(15, 11, 8, 0.88);
+    color: #f2e4ca;
+    cursor: pointer;
 }
 
-.dojo-arena {
-    position: relative;
-    isolation: isolate;
+.duel-icon-btn:hover {
+    border-color: #d6a457;
+}
+
+/* ==================== STAGE FRAME & HUD ==================== */
+
+.duel-stage-frame {
+    border: 1.5px solid #a77d53;
+    border-radius: 14px;
+    background: rgba(15, 11, 8, 0.94);
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+.duel-hud {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(167, 125, 83, 0.5);
+    background: linear-gradient(to bottom, rgba(24, 17, 12, 0.98), rgba(14, 10, 7, 0.96));
+}
+
+.duel-fighter-hud {
     display: flex;
     flex-direction: column;
-    min-height: clamp(420px, 35vw, 620px);
-    padding: 20px;
-    background: #17130f url("../assets/dojo-background.webp") center / cover no-repeat;
-    border: 3px solid #a77d53;
-    border-radius: 15px;
+    gap: 6px;
+}
+
+.duel-fighter-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: 16px;
+    color: #f2e4ca;
+}
+
+.duel-round-pips {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.duel-pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #a77d53;
+    background: transparent;
+}
+
+.duel-pip.is-won {
+    background: #d94a34;
+    border-color: #f5d88c;
+    box-shadow: 0 0 8px rgba(217, 74, 52, 0.7);
+}
+
+.duel-bar {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(242, 228, 202, 0.12);
+}
+
+.duel-bar--hp {
+    height: 14px;
+    border: 1px solid rgba(167, 125, 83, 0.65);
+}
+
+.duel-bar--stamina {
+    height: 6px;
+}
+
+.duel-bar-fill {
+    height: 100%;
+    transition: width 0.12s linear;
+}
+
+.duel-bar-fill--player {
+    background: linear-gradient(90deg, #8e2416, #d9462d 75%, #f0a450);
+}
+
+.duel-fighter-hud.is-enemy .duel-bar-fill {
+    margin-left: auto;
+}
+
+.duel-bar-fill--enemy {
+    background: linear-gradient(270deg, #5d4b3c, #9f7948 75%, #e5be79);
+}
+
+.duel-bar-fill--stamina {
+    background: linear-gradient(90deg, #647b56, #b7d27a);
+}
+
+.duel-center-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+}
+
+.duel-timer {
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 700;
+    line-height: 1;
+    color: #f2e4ca;
+    font-variant-numeric: tabular-nums;
+}
+
+.duel-timer.is-urgent {
+    color: #ff815e;
+}
+
+.duel-center-hud small {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d6a457;
+    margin-top: 2px;
+}
+
+/* ==================== CANVAS ARENA ==================== */
+
+.duel-canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 520;
+    background: #140f0b;
     overflow: hidden;
 }
 
-.dojo-arena::before {
+.duel-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.duel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(12, 8, 5, 0.78);
+    backdrop-filter: blur(2px);
+}
+
+.duel-overlay--soft {
+    background: rgba(12, 8, 5, 0.56);
+}
+
+.duel-overlay--clear {
+    background: transparent;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.duel-banner-title {
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 52px);
+    color: #f2e4ca;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.duel-banner-sub {
+    font-size: 14px;
+    color: #e8d6b5;
+}
+
+.duel-round-tag {
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: 20px;
+    color: #e9ad5f;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.duel-countdown-num {
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: clamp(54px, 7vw, 88px);
+    font-weight: 700;
+    color: #fff2dc;
+    text-shadow: 0 0 24px rgba(192, 57, 39, 0.85);
+}
+
+.duel-best-badge {
+    font-size: 12.5px;
+    color: #e9ad5f;
+    font-weight: 600;
+}
+
+.duel-result-icon {
+    width: 34px;
+    height: 34px;
+    color: #e9ad5f;
+}
+
+.duel-result-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    font-size: 14px;
+    color: #d6c3a3;
+}
+
+.duel-result-stats strong {
+    color: #f2e4ca;
+    font-size: 18px;
+}
+
+.duel-submit-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.duel-submit-form input {
+    padding: 8px 12px;
+    border-radius: 7px;
+    border: 1px solid #a77d53;
+    background: rgba(15, 11, 8, 0.92);
+    color: #f2e4ca;
+    font-size: 13px;
+    width: 190px;
+}
+
+.duel-submit-msg {
+    font-size: 12px;
+    color: #9ed99c;
+}
+
+.duel-submit-msg.is-error {
+    color: #ff9c87;
+}
+
+.duel-overlay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.duel-counter-pill {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(233, 173, 95, 0.95);
+    color: #17120e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+}
+
+/* ==================== BUTTONS & FOOTER BAR ==================== */
+
+.duel-brush-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 30px;
+    border: none;
+    background: transparent;
+    color: #f2e4ca;
+    font-family: var(--font-heading, Georgia, serif);
+    font-style: italic;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.duel-brush-btn::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(15, 10, 6, 0.5), transparent 35%, transparent 65%, rgba(15, 10, 6, 0.75));
-    pointer-events: none;
+    background: #b92d1b;
+    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
+    transition: background-color 0.2s ease;
 }
 
-.dojo-hud {
+.duel-brush-btn:hover {
+    transform: translateY(-2px);
+}
+
+.duel-brush-btn:hover::before {
+    background: #922114;
+}
+
+.duel-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: 1px solid #a77d53;
+    background: rgba(15, 11, 8, 0.88);
+    color: #f2e4ca;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.duel-secondary-btn:hover:not(:disabled) {
+    border-color: #d6a457;
+    background: rgba(44, 29, 18, 0.9);
+}
+
+.duel-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 11px 18px;
+    border-top: 1px solid rgba(167, 125, 83, 0.45);
+    background: rgba(14, 10, 7, 0.96);
+}
+
+.duel-controls-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    color: #d6c3a3;
+}
+
+.duel-controls-legend kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    margin-right: 3px;
+    border-radius: 4px;
+    border: 1px solid rgba(167, 125, 83, 0.65);
+    background: rgba(255, 242, 220, 0.08);
+    color: #f2e4ca;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.duel-footer-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ==================== TOUCH CONTROLS ==================== */
+
+.duel-touch-controls {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    touch-action: none;
+    user-select: none;
+}
+
+.duel-touch-group {
+    display: flex;
+    gap: 8px;
+}
+
+.duel-touch-btn {
+    min-width: 54px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #a77d53;
+    background: rgba(20, 15, 11, 0.92);
+    color: #f2e4ca;
+    font-size: 13px;
+    font-weight: 600;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.duel-touch-btn.is-attack {
+    border-color: #d94a34;
+    background: rgba(142, 41, 28, 0.72);
+}
+
+.duel-touch-btn.is-heavy {
+    border-color: #e9ad5f;
+    background: rgba(120, 62, 18, 0.75);
+}
+
+.duel-touch-btn:active {
+    transform: scale(0.95);
+    filter: brightness(1.15);
+}
+
+/* ==================== LEADERBOARD MODAL ==================== */
+
+.duel-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    z-index: 1200;
+    width: min(600px, calc(100% - 32px));
+    max-height: 75dvh;
+    padding: 0;
+    overflow: hidden;
+    border: 1.5px solid #a77d53;
+    border-radius: 14px;
+    background: #17120e;
+    color: #f2e4ca;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.duel-modal::backdrop {
+    background: rgba(8, 6, 4, 0.76);
+    backdrop-filter: blur(3px);
+}
+
+.duel-modal-inner {
+    padding: 20px;
+    max-height: 75dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.duel-modal-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex-shrink: 0;
 }
 
-.dojo-counter {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 10px 16px;
-    background: rgba(15, 12, 9, 0.9);
-    border: 1px solid #ad7043;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.dojo-counter strong {
-    font-size: 20px;
-    font-variant-numeric: tabular-nums;
-}
-
-.dojo-counter svg {
-    color: #d6a457;
-}
-
-.dojo-game-title {
-    position: relative;
-    isolation: isolate;
-    padding: 13px 35px;
-    font-family: var(--font-heading, Georgia, serif);
-    font-size: clamp(22px, 2vw, 34px);
-    font-style: italic;
-    white-space: nowrap;
-}
-
-.dojo-game-title::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #8e291c;
-    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-}
-
-.dojo-timer {
+.duel-modal-title {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 7px;
-    margin-top: 8px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.dojo-timer--urgent {
-    color: #ff9b72;
-}
-
-.dojo-playfield {
-    position: relative;
-    flex: 1;
-    min-height: 230px;
-    margin: 10px 0;
-}
-
-.dojo-ember {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: clamp(48px, 4vw, 70px);
-    aspect-ratio: 1;
-    padding: 0;
-    border: 3px solid #ef9a42;
-    border-radius: 50%;
-    background: radial-gradient(circle, #532316 10%, #812a14 65%, #c94b20 100%);
-    color: #fff0d7;
-    font-family: var(--font-heading, Georgia, serif);
-    font-size: 26px;
-    font-weight: 700;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 12px rgba(222, 91, 24, 0.28);
-    user-select: none;
-    touch-action: manipulation;
-}
-
-.dojo-ember::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border: 1px dashed #e18537;
-    border-radius: 49% 46% 48% 45%;
-    animation: emberRing 3s linear infinite;
-    pointer-events: none;
-}
-
-.dojo-ember--preview {
-    animation: emberBreath 2.5s ease-in-out infinite;
-}
-
-.dojo-ember--active {
-    cursor: pointer;
-    animation: emberLifetime 4s linear forwards;
-}
-
-.dojo-ember:focus-visible {
-    outline: 2px solid #f2e4ca;
-    outline-offset: 7px;
-}
-
-@keyframes emberRing {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes emberBreath {
-    0%,
-    100% {
-        transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-        transform: translate(-50%, -50%) scale(1.05);
-    }
-}
-
-@keyframes emberLifetime {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.65);
-    }
-    6% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    70% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0.25;
-        transform: translate(-50%, -50%) scale(0.85);
-    }
-}
-
-.dojo-hit-effect {
-    position: absolute;
-    width: 0;
-    height: 0;
-    z-index: 5;
-    pointer-events: none;
-}
-
-.dojo-slash {
-    position: absolute;
-    width: 130px;
-    height: 14px;
-    left: -65px;
-    top: -7px;
-    background: linear-gradient(90deg, transparent, #f28b32, #fff0ce, #e15924, transparent);
-    clip-path: polygon(0 50%, 35% 20%, 100% 0, 70% 60%, 15% 100%);
-    animation: katanaSlash 0.35s ease-out forwards;
-}
-
-@keyframes katanaSlash {
-    0% {
-        opacity: 0;
-        transform: rotate(-40deg) scaleX(0.15);
-    }
-    25% {
-        opacity: 1;
-        transform: rotate(-40deg) scaleX(1.2);
-    }
-    100% {
-        opacity: 0;
-        transform: rotate(-40deg) scaleX(1.6);
-    }
-}
-
-.dojo-spark {
-    position: absolute;
-    width: 5px;
-    height: 9px;
-    background: #f3a34b;
-    clip-path: polygon(50% 0, 100% 40%, 50% 100%, 0 60%);
-    animation: emberScatter 0.55s ease-out forwards;
-}
-
-.dojo-spark:nth-child(2) {
-    --dx: -45px;
-    --dy: -35px;
-}
-
-.dojo-spark:nth-child(3) {
-    --dx: 42px;
-    --dy: -40px;
-}
-
-.dojo-spark:nth-child(4) {
-    --dx: 55px;
-    --dy: 12px;
-}
-
-.dojo-spark:nth-child(5) {
-    --dx: -48px;
-    --dy: 28px;
-}
-
-.dojo-spark:nth-child(6) {
-    --dx: 10px;
-    --dy: -55px;
-}
-
-.dojo-spark:nth-child(7) {
-    --dx: 22px;
-    --dy: 44px;
-}
-
-@keyframes emberScatter {
-    from {
-        opacity: 1;
-        transform: translate(0, 0) rotate(0);
-    }
-    to {
-        opacity: 0;
-        transform:
-            translate(var(--dx), var(--dy)) rotate(100deg) scale(0.25);
-    }
-}
-
-.dojo-hit-points {
-    position: absolute;
-    color: #ffe2a1;
-    font-size: 22px;
-    font-weight: 700;
-    white-space: nowrap;
-    animation: dojoPoints 0.65s ease-out forwards;
-}
-
-@keyframes dojoPoints {
-    from {
-        opacity: 1;
-        transform: translate(-50%, -15px);
-    }
-    to {
-        opacity: 0;
-        transform: translate(-50%, -70px);
-    }
-}
-
-.dojo-result {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 25px 35px;
-    width: max-content;
-    max-width: 95%;
-    color: #f2e4ca;
-    text-align: center;
-    background: rgba(17, 12, 8, 0.94);
-    border: 1px solid #a77d53;
-    border-radius: 10px;
-    animation: dojoResult 0.45s ease-out both;
-}
-
-.dojo-result svg {
-    width: 35px;
-    height: 35px;
-    color: #d6a457;
-}
-
-.dojo-result h3 {
-    font-family: var(--font-heading, Georgia, serif);
-    font-size: clamp(22px, 2.5vw, 32px);
-    font-style: italic;
-}
-
-.dojo-result span {
-    font-size: 13px;
-}
-
-.dojo-result strong {
-    font-family: var(--font-heading, Georgia, serif);
-    font-size: 50px;
+    gap: 8px;
     color: #e9ad5f;
 }
 
-@keyframes dojoResult {
-    from {
-        opacity: 0;
-        transform: translate(-50%, -42%) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-.dojo-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 84px;
-    gap: 10px;
-}
-
-.dojo-start {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 32px;
-    border: none;
-    background: transparent;
-    color: #f2e4ca;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.25s ease;
-}
-
-.dojo-start::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #bb2d1b;
-    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-    transition: background-color 0.25s ease;
-}
-
-.dojo-start:hover {
-    transform: translateY(-3px);
-}
-
-.dojo-start:hover::before {
-    background-color: #8c2015;
-}
-
-.dojo-start:active {
-    transform: scale(0.96);
-}
-
-.dojo-start:focus-visible {
-    outline: 2px solid #f2e4ca;
-    outline-offset: 5px;
-}
-
-.dojo-controls p {
-    font-size: 13px;
-    text-align: center;
-}
-
-.dojo-instructions {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    padding: 30px;
-    background: #f2e4ca url("../assets/work-background.webp") center / cover no-repeat;
-    color: #17130f;
-    clip-path: polygon(3% 0, 98% 1%, 100% 96%, 96% 100%, 0 99%, 0 4%);
-    overflow: hidden;
-}
-
-.dojo-instructions h3 {
-    position: relative;
-    isolation: isolate;
-    width: fit-content;
-    padding: 10px 24px;
-    margin-bottom: 28px;
-    color: #f2e4ca;
+.duel-modal-header h3 {
     font-family: var(--font-heading, Georgia, serif);
     font-style: italic;
-    font-size: clamp(23px, 2vw, 34px);
+    font-size: 20px;
+    color: #f2e4ca;
 }
 
-.dojo-instructions h3::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #bb2d1b;
-    mask: url("../assets/brush-button.svg") center / 100% 100% no-repeat;
-}
-
-.dojo-instructions ul {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    padding: 0;
-    list-style: none;
-}
-
-.dojo-instructions li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font-size: 15px;
-    line-height: 1.65;
-}
-
-.dojo-instructions li svg {
+.duel-modal-close {
     flex-shrink: 0;
-    width: 23px;
-    height: 23px;
-    color: #bb2d1b;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(167, 125, 83, 0.5);
+    background: transparent;
+    color: #f2e4ca;
+    cursor: pointer;
 }
 
-.dojo-instruction-art {
+.duel-lb-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.duel-lb-tab {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 125, 83, 0.45);
+    background: transparent;
+    color: #d6c3a3;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.duel-lb-tab.is-active {
+    background: #a63916;
+    border-color: #d6a457;
+    color: #fff2dc;
+}
+
+.duel-lb-note {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #d6c3a3;
+    font-style: italic;
+    flex-shrink: 0;
+}
+
+.duel-lb-body {
     flex: 1;
-    min-height: 120px;
-    margin-top: 30px;
-    background: url("../assets/project-mountain.webp") bottom right / contain no-repeat;
-    pointer-events: none;
+    min-height: 0;
+    overflow-y: auto;
 }
 
-/* TABLET */
-
-@media (max-width: 1024px) {
-    .dojo-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dojo-instructions {
-        min-height: 260px;
-    }
-
-    .dojo-instructions ul {
-        max-width: 65%;
-    }
-
-    .dojo-instruction-art {
-        position: absolute;
-        right: 20px;
-        bottom: 10px;
-        width: 35%;
-        height: 70%;
-        z-index: -1;
-    }
+.duel-lb-state {
+    padding: 20px 0;
+    text-align: center;
+    color: #d6c3a3;
+    font-size: 14px;
 }
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .dojo {
-        padding: 45px 0 60px;
-    }
-
-    .dojo-container {
-        width: 90%;
-    }
-
-    .dojo-arena {
-        min-height: 400px;
-        padding: 10px;
-        border-width: 2px;
-        border-radius: 10px;
-    }
-
-    .dojo-hud {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-    }
-
-    .dojo-game-title {
-        grid-column: 1 / -1;
-        grid-row: 1;
-        justify-self: center;
-        padding: 8px 24px;
-    }
-
-    .dojo-counter {
-        grid-row: 2;
-        gap: 7px;
-        padding: 7px 10px;
-        font-size: 12px;
-    }
-
-    .dojo-counter strong {
-        font-size: 16px;
-    }
-
-    .dojo-playfield {
-        min-height: 220px;
-    }
-
-    .dojo-ember {
-        width: 48px;
-        font-size: 21px;
-    }
-
-    .dojo-result {
-        padding: 18px 20px;
-    }
-
-    .dojo-result strong {
-        font-size: 40px;
-    }
-
-    .dojo-instructions {
-        padding: 24px 20px;
-    }
-
-    .dojo-instructions ul {
-        max-width: 100%;
-    }
-
-    .dojo-instruction-art {
-        position: relative;
-        inset: auto;
-        width: 100%;
-        height: 100px;
-        min-height: 100px;
-        opacity: 0.75;
-    }
+.duel-lb-state.is-error {
+    color: #ff9c87;
 }
 
-/* REDUCED MOTION */
+.duel-lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
 
-@media (prefers-reduced-motion: reduce) {
-    .dojo-ember,
-    .dojo-ember::before {
-        animation: none;
-    }
+.duel-lb-table th,
+.duel-lb-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(167, 125, 83, 0.22);
+    text-align: left;
+}
 
-    .dojo-hit-effect {
+.duel-lb-table th {
+    color: #d6a457;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.duel-lb-rank {
+    color: #e9ad5f;
+    font-weight: 700;
+    width: 36px;
+}
+
+.duel-lb-diff {
+    text-transform: capitalize;
+    color: #d6c3a3;
+}
+
+.duel-lb-score {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #fff2dc;
+}
+
+/* ==================== MOBILE / TOUCH ==================== */
+
+@media (max-width: 900px) {
+    .duel-controls-legend {
         display: none;
     }
 
-    .dojo-result {
-        animation: none;
-        transform: translate(-50%, -50%);
+    .duel-touch-controls {
+        display: flex;
+    }
+}
+
+@media (max-width: 640px) {
+    .dojo {
+        padding: 46px 0 60px;
     }
 
-    .dojo-start,
-    .dojo-start::before {
+    .dojo-container {
+        width: 94%;
+    }
+
+    .duel-hud {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .duel-fighter-label {
+        font-size: 12px;
+    }
+
+    .duel-bar--hp {
+        height: 11px;
+    }
+
+    .duel-center-hud {
+        min-width: 48px;
+    }
+
+    .duel-touch-controls {
+        flex-direction: column;
+    }
+
+    .duel-touch-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .duel-touch-btn {
+        flex: 1;
+        height: 46px;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .duel-brush-btn,
+    .duel-secondary-btn,
+    .duel-diff-btn,
+    .duel-bar-fill {
         transition: none;
     }
 }

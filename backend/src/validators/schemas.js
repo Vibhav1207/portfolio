@@ -245,3 +245,48 @@ export const updateExperienceSchema = z
     displayOrder: z.coerce.number().int().min(0).optional(),
   })
   .refine((data) => Object.keys(data).length > 0, "At least one field must be provided");
+
+const dojoTrialIds = [
+  "ember-strike",
+  "perfect-parry",
+  "falling-leaves",
+  "shadow-dodge",
+  "silent-focus",
+  "blade-memory",
+  "wind-runner",
+  "precision-cut",
+  "final-trial",
+];
+
+export const dojoLeaderboardQuerySchema = z.object({
+  trial: z.enum(["overall", ...dojoTrialIds]).default("overall"),
+  limit: z.coerce.number().int().min(1).max(50).default(15),
+});
+
+export const submitDojoScoreSchema = z.object({
+  trialId: z.enum(dojoTrialIds),
+  playerName: z.string().trim().min(2).max(40),
+  score: z.coerce.number().int().min(0).max(5000),
+  durationMs: z.coerce.number().int().min(1000).max(600000),
+  visitorId: z.string().trim().min(8).max(128).optional(),
+});
+
+const duelDifficulties = ["easy", "normal", "hard"];
+
+export const duelLeaderboardQuerySchema = z.object({
+  difficulty: z.enum(["all", ...duelDifficulties]).default("all"),
+  limit: z.coerce.number().int().min(1).max(50).default(15),
+});
+
+export const submitDuelScoreSchema = z.object({
+  playerName: z.string().trim().min(2).max(40),
+  difficulty: z.enum(duelDifficulties),
+  won: z.boolean(),
+  roundsWon: z.coerce.number().int().min(0).max(2),
+  roundsLost: z.coerce.number().int().min(0).max(2),
+  perfectParries: z.coerce.number().int().min(0).max(50),
+  damageDealt: z.coerce.number().int().min(0).max(400),
+  durationMs: z.coerce.number().int().min(1000).max(600000),
+  score: z.coerce.number().int().min(0).max(3500),
+  visitorId: z.string().trim().min(8).max(128).optional(),
+});

@@ -286,3 +286,62 @@ export interface CreateExperienceInput {
   proofUrl?: string | null;
   displayOrder?: number;
 }
+
+export type DojoTrialId =
+  | "ember-strike"
+  | "perfect-parry"
+  | "falling-leaves"
+  | "shadow-dodge"
+  | "silent-focus"
+  | "blade-memory"
+  | "wind-runner"
+  | "precision-cut"
+  | "final-trial";
+
+export interface DojoLeaderboardEntry {
+  id?: number;
+  trialId?: DojoTrialId;
+  playerName: string;
+  score: number;
+  durationMs?: number;
+  trialsCompleted?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface SubmitDojoScoreInput {
+  trialId: DojoTrialId;
+  playerName: string;
+  score: number;
+  durationMs: number;
+  visitorId?: string;
+}
+
+export type DuelDifficulty = "easy" | "normal" | "hard";
+
+export interface DuelLeaderboardEntry {
+  id: number;
+  playerName: string;
+  difficulty: DuelDifficulty;
+  won: boolean;
+  roundsWon: number;
+  roundsLost: number;
+  perfectParries: number;
+  damageDealt: number;
+  durationMs: number;
+  score: number;
+  createdAt: string;
+}
+
+export interface SubmitDuelScoreInput {
+  playerName: string;
+  difficulty: DuelDifficulty;
+  won: boolean;
+  roundsWon: number;
+  roundsLost: number;
+  perfectParries: number;
+  damageDealt: number;
+  durationMs: number;
+  score: number;
+  visitorId?: string;
+}

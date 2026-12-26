@@ -3,6 +3,10 @@ import type {
   CommentItem,
   ContactMessage,
   CreateContactInput,
+  DojoLeaderboardEntry,
+  DojoTrialId,
+  DuelDifficulty,
+  DuelLeaderboardEntry,
   Experience,
   HealthResponse,
   ListProjectsParams,
@@ -13,6 +17,8 @@ import type {
   Project,
   ProjectDetail,
   ReadyResponse,
+  SubmitDojoScoreInput,
+  SubmitDuelScoreInput,
   Technology,
 } from '../types/api';
 import { apiRequest, buildQueryString } from './http';
@@ -103,4 +109,28 @@ export function likeComment(id: number): Promise<{ liked: boolean; likesCount: n
 
 export function submitContact(input: CreateContactInput): Promise<{ message: string; contact: ContactMessage }> {
   return apiRequest('/contact', { method: 'POST', body: input });
+}
+
+export function getDojoLeaderboard(trial: "overall" | DojoTrialId = "overall", limit = 15): Promise<{
+  trial: "overall" | DojoTrialId;
+  entries: DojoLeaderboardEntry[];
+}> {
+  const qs = buildQueryString({ trial, limit });
+  return apiRequest(`/dojo/leaderboard${qs}`);
+}
+
+export function submitDojoScore(input: SubmitDojoScoreInput): Promise<{ entry: DojoLeaderboardEntry }> {
+  return apiRequest('/dojo/scores', { method: 'POST', body: input });
+}
+
+export function getDuelLeaderboard(difficulty: "all" | DuelDifficulty = "all", limit = 15): Promise<{
+  difficulty: "all" | DuelDifficulty;
+  entries: DuelLeaderboardEntry[];
+}> {
+  const qs = buildQueryString({ difficulty, limit });
+  return apiRequest(`/dojo/duel/leaderboard${qs}`);
+}
+
+export function submitDuelScore(input: SubmitDuelScoreInput): Promise<{ entry: DuelLeaderboardEntry }> {
+  return apiRequest('/dojo/duel/scores', { method: 'POST', body: input });
 }

@@ -11,6 +11,7 @@ import authRoutes from "./routes/auth.routes.js";
 import certificateRoutes from "./routes/certificates.routes.js";
 import commentRoutes from "./routes/comments.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
+import dojoRoutes from "./routes/dojo.routes.js";
 import healthRoutes from "./routes/health.routes.js";
 import portfolioRoutes from "./routes/portfolio.routes.js";
 import projectRoutes from "./routes/projects-routes.js";
@@ -87,6 +88,7 @@ export function createApp() {
   app.use("/api/certificates", certificateRoutes);
   app.use("/api/comments", commentRoutes);
   app.use("/api/contact", contactRoutes);
+  app.use("/api/dojo", dojoRoutes);
 
   app.use("/api/auth", authRoutes);
   app.use("/api/admin", adminRoutes);

@@ -227,6 +227,8 @@ if (!TEST_DB) {
         comment_likes,
         comments,
         contact_messages,
+        dojo_scores,
+        duel_scores,
         project_features,
         project_technologies,
         technologies,
@@ -1122,6 +1124,155 @@ if (!TEST_DB) {
         });
 
       assert.equal(res.status, 200);
+    });
+  });
+
+  describe("Dojo leaderboard", () => {
+    it("rejects scores exceeding trial maximum", async () => {
+      const res = await api(
+        "/api/dojo/scores",
+        jsonRequest("POST", {
+          trialId: "ember-strike",
+          playerName: "Ronin",
+          score: 9999,
+          durationMs: 30000,
+        }));
+
+      assert.equal(res.status, 400);
+    });
+
+    it("rejects durations shorter than minimum", async () => {
+      const res = await api(
+        "/api/dojo/scores",
+        jsonRequest("POST", {
+          trialId: "perfect-parry",
+          playerName: "Ronin",
+          score: 90,
+          durationMs: 1200,
+        }));
+
+      assert.equal(res.status, 400);
+    });
+
+    it("stores scores, keeps best per visitor, and hides visitorHash", async () => {
+      const first = await api(
+        "/api/dojo/scores",
+        jsonRequest("POST", {
+          trialId: "perfect-parry",
+          playerName: "Musashi",
+          score: 120,
+          durationMs: 30000,
+          visitorId: "visitor-test-token-001",
+        }));
+
+      assert.equal(first.status, 201);
+      assert.equal(first.data.entry.visitorHash, undefined);
+      assert.equal(first.data.entry.score, 120);
+
+      const higher = await api(
+        "/api/dojo/scores",
+        jsonRequest("POST", {
+          trialId: "perfect-parry",
+          playerName: "Musashi",
+          score: 180,
+          durationMs: 28000,
+          visitorId: "visitor-test-token-001",
+        }));
+
+      assert.equal(higher.status, 201);
+      assert.equal(higher.data.entry.score, 180);
+
+      const lower = await api(
+        "/api/dojo/scores",
+        jsonRequest("POST", {
+          trialId: "perfect-parry",
+          playerName: "Musashi",
+          score: 60,
+          durationMs: 30000,
+          visitorId: "visitor-test-token-001",
+        }));
+
+      assert.equal(lower.status, 201);
+      assert.equal(lower.data.entry.score, 180);
+
+      const board = await api("/api/dojo/leaderboard?trial=perfect-parry");
+      assert.equal(board.status, 200);
+      assert.equal(board.data.entries.length, 1);
+      assert.equal(board.data.entries[0].playerName, "Musashi");
+      assert.equal(board.data.entries[0].visitorHash, undefined);
+
+      const overall = await api("/api/dojo/leaderboard?trial=overall");
+      assert.equal(overall.status, 200);
+      assert.ok(overall.data.entries.length >= 1);
+      assert.equal(overall.data.entries[0].score, 75);
+      assert.equal(overall.data.entries[0].trialsCompleted, 1);
+    });
+  });
+
+  describe("Samurai Duel leaderboard", () => {
+    it("rejects invalid difficulty or win without 2 round wins", async () => {
+      const badDiff = await api(
+        "/api/dojo/duel/scores",
+        jsonRequest("POST", {
+          playerName: "Ronin",
+          difficulty: "impossible",
+          won: true,
+          roundsWon: 2,
+          roundsLost: 0,
+          perfectParries: 1,
+          damageDealt: 200,
+          durationMs: 32000,
+          score: 1200,
+        }));
+      assert.equal(badDiff.status, 400);
+
+      const badWin = await api(
+        "/api/dojo/duel/scores",
+        jsonRequest("POST", {
+          playerName: "Ronin",
+          difficulty: "normal",
+          won: true,
+          roundsWon: 1,
+          roundsLost: 2,
+          perfectParries: 0,
+          damageDealt: 100,
+          durationMs: 32000,
+          score: 500,
+        }));
+      assert.equal(badWin.status, 400);
+    });
+
+    it("stores duel results separately from Nine Trials and hides visitorHash", async () => {
+      const res = await api(
+        "/api/dojo/duel/scores",
+        jsonRequest("POST", {
+          playerName: "Kenshin",
+          difficulty: "hard",
+          won: true,
+          roundsWon: 2,
+          roundsLost: 1,
+          perfectParries: 3,
+          damageDealt: 245,
+          durationMs: 54000,
+          score: 1980,
+          visitorId: "duel-visitor-test-001",
+        }));
+
+      assert.equal(res.status, 201);
+      assert.equal(res.data.entry.visitorHash, undefined);
+      assert.equal(res.data.entry.score, 1980);
+
+      const board = await api("/api/dojo/duel/leaderboard?difficulty=hard");
+      assert.equal(board.status, 200);
+      assert.equal(board.data.entries.length, 1);
+      assert.equal(board.data.entries[0].playerName, "Kenshin");
+      assert.equal(board.data.entries[0].visitorHash, undefined);
+
+      // Historical Nine Trials leaderboard remains separate and unaffected
+      const trialsBoard = await api("/api/dojo/leaderboard?trial=perfect-parry");
+      assert.equal(trialsBoard.status, 200);
+      assert.equal(trialsBoard.data.entries.length, 1);
+      assert.equal(trialsBoard.data.entries[0].playerName, "Musashi");
     });
   });
 
